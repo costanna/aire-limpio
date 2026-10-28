@@ -1,0 +1,74 @@
+import sqlite3
+
+from informe import buscar_avisos, calcular_medias, leer_medidas
+
+
+def crear_medidas(numero_de_horas):
+    medidas = []
+    for hora in range(1, numero_de_horas + 1):
+        medidas.append(("43", "8", "2026-01-05", hora, float(hora)))
+    return medidas
+
+
+def test_con_18_horas_hay_media():
+    medias = calcular_medias(crear_medidas(18))
+
+    # La media de los números del 1 al 18
+    assert medias[("43", "8", "2026-01-05")] == 9.5
+
+
+def test_con_17_horas_no_hay_media():
+    medias = calcular_medias(crear_medidas(17))
+
+    assert medias[("43", "8", "2026-01-05")] is None
+
+
+def test_cada_estacion_contaminante_y_dia_tiene_su_media():
+    medidas = []
+    for hora in range(1, 19):
+        medidas.append(("43", "8", "2026-01-05", hora, 10.0))
+        medidas.append(("44", "8", "2026-01-05", hora, 20.0))
+        medidas.append(("43", "7", "2026-01-05", hora, 30.0))
+        medidas.append(("43", "8", "2026-01-06", hora, 40.0))
+
+    medias = calcular_medias(medidas)
+
+    assert medias == {
+        ("43", "8", "2026-01-05"): 10.0,
+        ("44", "8", "2026-01-05"): 20.0,
+        ("43", "7", "2026-01-05"): 30.0,
+        ("43", "8", "2026-01-06"): 40.0,
+    }
+
+
+def test_201_de_no2_avisa():
+    medida = ("43", "8", "2026-01-05", 1, 201.0)
+
+    assert buscar_avisos([medida]) == [medida]
+
+
+def test_200_de_no2_no_avisa():
+    medida = ("43", "8", "2026-01-05", 1, 200.0)
+
+    assert buscar_avisos([medida]) == []
+
+
+def test_otro_contaminante_no_avisa():
+    medida = ("43", "7", "2026-01-05", 1, 500.0)
+
+    assert buscar_avisos([medida]) == []
+
+
+def test_se_leen_las_medidas_de_la_base_de_datos(tmp_path):
+    ruta_bd = tmp_path / "aire.db"
+    conexion = sqlite3.connect(ruta_bd)
+    conexion.execute(
+        "CREATE TABLE medidas (estacion TEXT, contaminante TEXT, fecha TEXT, hora INTEGER, valor REAL)"
+    )
+    conexion.execute("INSERT INTO medidas VALUES ('43', '8', '2026-01-05', 1, 201)")
+    conexion.commit()
+    conexion.close()
+
+    medidas = leer_medidas(ruta_bd)
+
+    assert medidas == [("43", "8", "2026-01-05", 1, 201.0)]
