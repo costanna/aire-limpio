@@ -4,6 +4,8 @@ RUTA_BD = "datos/aire.db"
 MINIMO_HORAS = 18
 CODIGO_NO2 = "8"
 LIMITE_NO2 = 200
+# Medidas internas de los aparatos, no son contaminantes
+CODIGOS_INTERNOS = ["995", "996", "997", "998"]
 
 
 def leer_medidas(ruta_bd):
@@ -12,8 +14,14 @@ def leer_medidas(ruta_bd):
         "SELECT estacion, contaminante, fecha, hora, valor FROM medidas "
         "ORDER BY estacion, contaminante, fecha, hora"
     )
-    medidas = cursor.fetchall()
+    todas = cursor.fetchall()
     conexion.close()
+
+    medidas = []
+    for medida in todas:
+        contaminante = medida[1]
+        if contaminante not in CODIGOS_INTERNOS:
+            medidas.append(medida)
     return medidas
 
 

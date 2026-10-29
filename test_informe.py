@@ -72,3 +72,24 @@ def test_se_leen_las_medidas_de_la_base_de_datos(tmp_path):
     medidas = leer_medidas(ruta_bd)
 
     assert medidas == [("43", "8", "2026-01-05", 1, 201.0)]
+
+
+def test_los_codigos_internos_no_salen(tmp_path):
+    ruta_bd = tmp_path / "aire.db"
+    conexion = sqlite3.connect(ruta_bd)
+    conexion.execute(
+        "CREATE TABLE medidas (estacion TEXT, contaminante TEXT, fecha TEXT, hora INTEGER, valor REAL)"
+    )
+    for contaminante in ["8", "995", "996", "997", "998", "999"]:
+        conexion.execute(
+            "INSERT INTO medidas VALUES ('43', ?, '2026-01-05', 1, 10.0)", (contaminante,)
+        )
+    conexion.commit()
+    conexion.close()
+
+    medidas = leer_medidas(ruta_bd)
+
+    contaminantes = []
+    for medida in medidas:
+        contaminantes.append(medida[1])
+    assert contaminantes == ["8", "999"]

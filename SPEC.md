@@ -13,6 +13,7 @@ Cada fila es un día, una estación (`ESTACIO`) y un contaminante (`CODI_CONTAMI
 3. Si llega dos veces la misma estación, contaminante, día y hora, se guarda una sola con el último valor. Si una hora ya guardada llega marcada con `N` en otra carga, se borra.
 4. La media diaria se calcula solo si hay al menos 18 horas válidas (75 %). Con menos, el día queda sin media.
 5. Hay aviso cuando el NO2 (código 8) pasa de 200 µg/m³ en una hora. 200 justos no genera aviso.
+6. El informe no incluye los códigos 995 a 998, que son medidas internas de los aparatos.
 
 El límite de la regla 5 es el valor horario de NO2 de la Unión Europea ([Directiva (UE) 2024/2881](https://eur-lex.europa.eu/eli/dir/2024/2881/oj)). La directiva permite superarlo unas pocas veces al año; aquí se avisa cada vez.
 
