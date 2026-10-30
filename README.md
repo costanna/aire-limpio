@@ -1,16 +1,48 @@
 # Aire limpio
 
-Proyecto en Python que trabaja con datos abiertos de calidad del aire: los descarga, los valida y automatiza el proceso. Los datos reales vienen con huecos y errores, y el proyecto tiene que aguantarlos.
+Proyecto en Python con los datos abiertos de calidad del aire de Barcelona. Descarga las medidas por hora, descarta las que no valen, guarda las buenas en SQLite y saca las medias diarias y los avisos de NO2.
 
-## Estado
+Los datos reales vienen con huecos y errores. Las reglas para tratarlos están en [SPEC.md](SPEC.md).
 
-En preparación. Falta definir la spec.
+## Instalación
+
+En Windows:
+
+```
+python -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements.txt
+```
+
+## Uso
+
+En este orden:
+
+```
+python descargar.py
+python guardar.py
+python informe.py
+```
+
+`descargar.py` baja el CSV, `guardar.py` lo valida y lo guarda en `datos/aire.db`, e `informe.py` imprime las medias y los avisos.
+
+El CSV del portal solo trae los últimos días. El histórico se va acumulando en la base de datos cada vez que se descarga y se guarda.
+
+## Tests
+
+```
+pytest
+```
+
+## Datos
+
+[Qualitat de l'aire](https://opendata-ajuntament.barcelona.cat/data/dataset/qualitat-aire-detall-bcn), Open Data BCN (Ajuntament de Barcelona), licencia CC BY 4.0.
 
 ## Para darlo por terminado
 
 - [ ] Desplegado con datos de demo y se puede probar en un minuto
-- [ ] Reglas escritas en una spec dentro del repo
-- [ ] Cada regla tiene al menos un test que falla si se rompe
+- [x] Reglas escritas en una spec dentro del repo
+- [x] Cada regla tiene al menos un test que falla si se rompe
 - [ ] CI en verde en `main`
 - [ ] README claro, con enlace a la demo
 - [ ] Dos o tres decisiones explicadas (ADR)
