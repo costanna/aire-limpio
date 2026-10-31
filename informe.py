@@ -256,6 +256,7 @@ def crear_pagina(medias, avisos):
 </main>
 <footer>
 <p>Datos de <a href="https://opendata-ajuntament.barcelona.cat/data/dataset/qualitat-aire-detall-bcn">Open Data BCN</a> (Ajuntament de Barcelona), licencia CC BY 4.0.</p>
+<p><a href="https://annacosta-data.vercel.app">@costanna</a></p>
 </footer>
 </body>
 </html>
