@@ -1,6 +1,6 @@
 import sqlite3
 
-from informe import buscar_avisos, calcular_medias, crear_pagina, leer_medidas
+from informe import buscar_avisos, calcular_medias, calcular_medias_de_ciudad, crear_pagina, crear_tabla_resumen, leer_medidas
 
 
 def crear_medidas(numero_de_horas):
@@ -118,3 +118,28 @@ def test_la_pagina_solo_muestra_los_ultimos_7_dias():
     assert "2026-01-02" in pagina
     assert "2026-01-01" not in pagina
     assert "No hay ningún aviso" in pagina
+
+
+def test_la_media_de_ciudad_junta_las_estaciones_con_dato():
+    medias = {
+        ("4", "8", "2026-01-05"): 10.0,
+        ("42", "8", "2026-01-05"): 20.0,
+        ("43", "8", "2026-01-05"): None,
+        ("4", "10", "2026-01-05"): 50.0,
+    }
+
+    medias_de_ciudad = calcular_medias_de_ciudad(medias)
+
+    assert medias_de_ciudad == {"8": {"2026-01-05": 15.0}, "10": {"2026-01-05": 50.0}}
+
+
+def test_el_resumen_muestra_el_ultimo_dia_y_el_mas_alto():
+    medias = {
+        ("4", "8", "2026-01-05"): 30.0,
+        ("4", "8", "2026-01-06"): 10.0,
+    }
+
+    tabla = crear_tabla_resumen(medias)
+
+    assert "10.0 µg/m³ (6 de enero de 2026)" in tabla
+    assert "30.0 µg/m³ (5 de enero de 2026)" in tabla

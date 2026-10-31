@@ -114,6 +114,44 @@ def crear_tabla_del_dia(medias, fecha_mostrada):
     return tabla + filas + "</table>\n", hay_medias
 
 
+# La media de la ciudad en un día es la media de las estaciones que tienen dato
+def calcular_medias_de_ciudad(medias):
+    valores = {}
+    for dia, media in medias.items():
+        estacion, contaminante, fecha = dia
+        if media is None:
+            continue
+        if contaminante not in valores:
+            valores[contaminante] = {}
+        if fecha not in valores[contaminante]:
+            valores[contaminante][fecha] = []
+        valores[contaminante][fecha].append(media)
+
+    medias_de_ciudad = {}
+    for contaminante, valores_por_fecha in valores.items():
+        medias_de_ciudad[contaminante] = {}
+        for fecha, lista in valores_por_fecha.items():
+            medias_de_ciudad[contaminante][fecha] = sum(lista) / len(lista)
+
+    return medias_de_ciudad
+
+
+def crear_tabla_resumen(medias):
+    medias_de_ciudad = calcular_medias_de_ciudad(medias)
+    tabla = "<table>\n<tr><th>Contaminante</th><th>Último día con datos</th><th>Día con la media más alta</th></tr>\n"
+
+    for contaminante, medias_por_fecha in medias_de_ciudad.items():
+        ultima_fecha = max(medias_por_fecha)
+        fecha_maxima = max(medias_por_fecha, key=medias_por_fecha.get)
+        unidad = UNIDADES.get(contaminante, "µg/m³")
+        ultima = str(round(medias_por_fecha[ultima_fecha], 2)) + " " + unidad + " (" + escribir_fecha(ultima_fecha) + ")"
+        maxima = str(round(medias_por_fecha[fecha_maxima], 2)) + " " + unidad + " (" + escribir_fecha(fecha_maxima) + ")"
+        nombre = NOMBRES.get(contaminante, contaminante)
+        tabla = tabla + crear_fila_html([nombre, ultima, maxima])
+
+    return tabla + "</table>\n"
+
+
 def crear_pagina(medias, avisos):
     fechas = []
     for estacion, contaminante, fecha in medias:
@@ -162,6 +200,9 @@ def crear_pagina(medias, avisos):
 <p>Salta un aviso cuando una hora pasa de 200 µg/m³.</p>
 """
     pagina = pagina + texto_avisos
+    pagina = pagina + "<h2>Resumen por contaminante</h2>\n"
+    pagina = pagina + "<p>Media de todas las estaciones en el último día con datos, y el día más alto de todo el histórico.</p>\n"
+    pagina = pagina + crear_tabla_resumen(medias)
     pagina = pagina + "<h2>Medias diarias</h2>\n"
     pagina = pagina + "<p>Últimos " + str(DIAS_EN_LA_PAGINA) + " días. Hacen falta al menos 18 horas válidas para calcular una media.</p>\n"
     pagina = pagina + bloques
