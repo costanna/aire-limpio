@@ -45,6 +45,6 @@ pytest
 - [ ] Desplegado con datos de demo y se puede probar en un minuto
 - [x] Reglas escritas en una spec dentro del repo
 - [x] Cada regla tiene al menos un test que falla si se rompe
-- [ ] CI en verde en `main`
+- [x] CI en verde en `main`
 - [ ] README claro, con enlace a la demo
-- [ ] Dos o tres decisiones explicadas (ADR)
+- [x] Dos o tres decisiones explicadas en [docs/adr](docs/adr)
