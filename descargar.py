@@ -20,6 +20,7 @@ try:
         fichero.write(contenido)
 
     print("CSV guardado en " + RUTA_CSV)
-except Exception:
+except Exception as error:
     print("No se ha podido descargar el fichero CSV.")
+    print(error)
     raise SystemExit(1)
