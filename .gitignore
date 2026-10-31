@@ -3,3 +3,4 @@ __pycache__/
 .serena/
 datos/*
 !datos/aire.db
+.vercel/
