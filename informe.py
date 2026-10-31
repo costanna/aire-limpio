@@ -1,6 +1,31 @@
+import html
+import os
 import sqlite3
 
 RUTA_BD = "datos/aire.db"
+RUTA_HTML = "public/index.html"
+DIAS_EN_LA_PAGINA = 7
+NOMBRES = {
+    "1": "SO2",
+    "6": "CO",
+    "7": "NO",
+    "8": "NO2",
+    "9": "PM2.5",
+    "10": "PM10",
+    "12": "NOx",
+    "14": "O3",
+    "22": "Black Carbon",
+    "101": "SO2*",
+    "106": "CO*",
+    "107": "NO*",
+    "108": "NO2*",
+    "109": "PM2.5*",
+    "110": "PM10*",
+    "112": "NOx*",
+    "114": "O3*",
+    "999": "Black Carbon de biomasa",
+}
+UNIDADES = {"6": "mg/m³", "106": "mg/m³", "999": "%"}
 MINIMO_HORAS = 18
 CODIGO_NO2 = "8"
 LIMITE_NO2 = 200
@@ -54,6 +79,75 @@ def buscar_avisos(medidas):
     return avisos
 
 
+def crear_fila_html(celdas):
+    fila = "<tr>"
+    for celda in celdas:
+        fila = fila + "<td>" + html.escape(str(celda)) + "</td>"
+    return fila + "</tr>\n"
+
+
+def crear_pagina(medias, avisos):
+    fechas = []
+    for estacion, contaminante, fecha in medias:
+        if fecha not in fechas:
+            fechas.append(fecha)
+    fechas.sort(reverse=True)
+    ultimas_fechas = fechas[:DIAS_EN_LA_PAGINA]
+
+    filas_medias = ""
+    for fecha_mostrada in ultimas_fechas:
+        for dia, media in medias.items():
+            estacion, contaminante, fecha = dia
+            if fecha != fecha_mostrada:
+                continue
+            texto_media = "sin media"
+            if media is not None:
+                texto_media = str(round(media, 2)) + " " + UNIDADES.get(contaminante, "µg/m³")
+            nombre = NOMBRES.get(contaminante, contaminante)
+            filas_medias = filas_medias + crear_fila_html([fecha, estacion, nombre, texto_media])
+
+    texto_avisos = "<p>No hay ningún aviso.</p>\n"
+    if len(avisos) > 0:
+        texto_avisos = "<table>\n<tr><th>Fecha</th><th>Estación</th><th>Hora</th><th>NO2 (µg/m³)</th></tr>\n"
+        for estacion, contaminante, fecha, hora, valor in avisos:
+            texto_avisos = texto_avisos + crear_fila_html([fecha, estacion, hora, valor])
+        texto_avisos = texto_avisos + "</table>\n"
+
+    pagina = """<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aire limpio: calidad del aire en Barcelona</title>
+<style>
+body { font-family: sans-serif; max-width: 45rem; margin: 2rem auto; padding: 0 1rem; }
+table { border-collapse: collapse; width: 100%; }
+th, td { border-bottom: 1px solid #ccc; padding: 0.3rem; text-align: left; }
+</style>
+</head>
+<body>
+<h1>Calidad del aire en Barcelona</h1>
+<p>Datos de Open Data BCN (Ajuntament de Barcelona), licencia CC BY 4.0.</p>
+<h2>Avisos de NO2 (más de 200 µg/m³ en una hora)</h2>
+"""
+    pagina = pagina + texto_avisos
+    pagina = pagina + "<h2>Medias diarias de los últimos " + str(DIAS_EN_LA_PAGINA) + " días</h2>\n"
+    pagina = pagina + "<table>\n<tr><th>Fecha</th><th>Estación</th><th>Contaminante</th><th>Media</th></tr>\n"
+    pagina = pagina + filas_medias
+    pagina = pagina + "</table>\n</body>\n</html>\n"
+    return pagina
+
+
+def guardar_pagina(pagina, ruta_html):
+    try:
+        os.makedirs(os.path.dirname(ruta_html), exist_ok=True)
+        with open(ruta_html, "w", encoding="utf-8") as fichero:
+            fichero.write(pagina)
+    except Exception:
+        print("No se ha podido guardar la página.")
+        raise SystemExit(1)
+
+
 if __name__ == "__main__":
     medidas = leer_medidas(RUTA_BD)
     medias = calcular_medias(medidas)
@@ -81,3 +175,5 @@ if __name__ == "__main__":
     print("Días con media: " + str(dias_con_media))
     print("Días sin media: " + str(dias_sin_media))
     print("Avisos: " + str(len(avisos)))
+
+    guardar_pagina(crear_pagina(medias, avisos), RUTA_HTML)

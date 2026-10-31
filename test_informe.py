@@ -1,6 +1,6 @@
 import sqlite3
 
-from informe import buscar_avisos, calcular_medias, leer_medidas
+from informe import buscar_avisos, calcular_medias, crear_pagina, leer_medidas
 
 
 def crear_medidas(numero_de_horas):
@@ -93,3 +93,28 @@ def test_los_codigos_internos_no_salen(tmp_path):
     for medida in medidas:
         contaminantes.append(medida[1])
     assert contaminantes == ["8", "999"]
+
+
+def test_la_pagina_muestra_medias_y_avisos():
+    medias = {("43", "8", "2026-01-05"): 9.5, ("<b>", "8", "2026-01-05"): None}
+    avisos = [("43", "8", "2026-01-05", 3, 201.0)]
+
+    pagina = crear_pagina(medias, avisos)
+
+    assert "9.5 µg/m³" in pagina
+    assert "sin media" in pagina
+    assert "201.0" in pagina
+    assert "<b>" not in pagina
+
+
+def test_la_pagina_solo_muestra_los_ultimos_7_dias():
+    medias = {}
+    for dia in range(1, 9):
+        medias[("43", "8", "2026-01-0" + str(dia))] = 10.0
+
+    pagina = crear_pagina(medias, [])
+
+    assert "2026-01-08" in pagina
+    assert "2026-01-02" in pagina
+    assert "2026-01-01" not in pagina
+    assert "No hay ningún aviso" in pagina
