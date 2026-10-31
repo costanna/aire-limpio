@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aire limpio: calidad del aire en Barcelona</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="estilo.css">
 <script src="paginas.js" defer></script>
 </head>
@@ -14,9 +15,53 @@
 <p>Lo que han medido las estaciones de la ciudad, hora a hora.</p>
 </header>
 <main>
+<section>
+<h2>La ciudad, último día con datos</h2>
+<ul class="termometros">
+<li class="termometro verde">
+<h3>NO2</h3>
+<div class="tubo" aria-hidden="true"><div class="nivel" style="height: 42%"></div></div>
+<div class="bulbo" aria-hidden="true"></div>
+<p class="cifra">20.8 <span>µg/m³</span></p>
+<p class="detalle">Límite 50 · 23 de diciembre de 2026</p>
+</li>
+<li class="termometro verde">
+<h3>PM10</h3>
+<div class="tubo" aria-hidden="true"><div class="nivel" style="height: 25%"></div></div>
+<div class="bulbo" aria-hidden="true"></div>
+<p class="cifra">11.2 <span>µg/m³</span></p>
+<p class="detalle">Límite 45 · 23 de diciembre de 2026</p>
+</li>
+<li class="termometro verde">
+<h3>PM2.5</h3>
+<div class="tubo" aria-hidden="true"><div class="nivel" style="height: 14%"></div></div>
+<div class="bulbo" aria-hidden="true"></div>
+<p class="cifra">3.4 <span>µg/m³</span></p>
+<p class="detalle">Límite 25 · 23 de diciembre de 2026</p>
+</li>
+<li class="termometro verde">
+<h3>SO2</h3>
+<div class="tubo" aria-hidden="true"><div class="nivel" style="height: 3%"></div></div>
+<div class="bulbo" aria-hidden="true"></div>
+<p class="cifra">1.3 <span>µg/m³</span></p>
+<p class="detalle">Límite 50 · 23 de diciembre de 2026</p>
+</li>
+<li class="termometro verde">
+<h3>CO</h3>
+<div class="tubo" aria-hidden="true"><div class="nivel" style="height: 6%"></div></div>
+<div class="bulbo" aria-hidden="true"></div>
+<p class="cifra">0.2 <span>mg/m³</span></p>
+<p class="detalle">Límite 4 · 23 de diciembre de 2026</p>
+</li>
+</ul>
+<p class="nota">Cada termómetro se llena hasta el límite diario de la Unión Europea para 2030. Verde hasta la mitad, ámbar por encima y rojo si lo supera. Los colores son de esta página, no un índice oficial.</p>
+</section>
+<section>
 <h2>Avisos de NO2</h2>
 <p>Salta un aviso cuando una hora pasa de 200 µg/m³.</p>
 <p class="sin-avisos">No hay ningún aviso.</p>
+</section>
+<section>
 <h2>Resumen por contaminante</h2>
 <p>Media de todas las estaciones en el último día con datos, y el día más alto de todo el histórico.</p>
 <table>
@@ -41,6 +86,8 @@
 <tr class=""><td>NOx*</td><td>17.45 µg/m³ (23 de diciembre de 2026)</td><td>17.45 µg/m³ (23 de diciembre de 2026)</td></tr>
 <tr class=""><td>O3*</td><td>55.95 µg/m³ (23 de diciembre de 2026)</td><td>63.85 µg/m³ (21 de diciembre de 2026)</td></tr>
 </table>
+</section>
+<section>
 <h2>Medias diarias</h2>
 <p>Últimos 7 días. Hacen falta al menos 18 horas válidas para calcular una media.</p>
 <details>
@@ -334,6 +381,7 @@
 <tr class=""><td>060</td><td>PM2.5</td><td>3.04 µg/m³</td></tr>
 </table>
 </details>
+</section>
 </main>
 <footer>
 <p>Datos de <a href="https://opendata-ajuntament.barcelona.cat/data/dataset/qualitat-aire-detall-bcn">Open Data BCN</a> (Ajuntament de Barcelona), licencia CC BY 4.0.</p>

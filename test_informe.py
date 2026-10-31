@@ -1,6 +1,6 @@
 import sqlite3
 
-from informe import buscar_avisos, calcular_medias, calcular_medias_de_ciudad, crear_pagina, crear_tabla_resumen, leer_medidas
+from informe import buscar_avisos, calcular_medias, calcular_medias_de_ciudad, crear_pagina, crear_tabla_resumen, crear_termometros, leer_medidas
 
 
 def crear_medidas(numero_de_horas):
@@ -143,3 +143,24 @@ def test_el_resumen_muestra_el_ultimo_dia_y_el_mas_alto():
 
     assert "10.0 µg/m³ (6 de enero de 2026)" in tabla
     assert "30.0 µg/m³ (5 de enero de 2026)" in tabla
+
+
+def test_el_color_del_termometro_depende_del_limite():
+    casos = [(25.0, "verde"), (26.0, "ambar"), (50.0, "ambar"), (51.0, "rojo")]
+
+    for valor, color in casos:
+        pagina = crear_termometros({("4", "8", "2026-01-05"): valor})
+
+        assert "termometro " + color in pagina
+
+
+def test_el_termometro_no_pasa_del_100_por_cien():
+    pagina = crear_termometros({("4", "8", "2026-01-05"): 80.0})
+
+    assert "height: 100%" in pagina
+
+
+def test_sin_limite_diario_no_hay_termometro():
+    pagina = crear_termometros({("4", "7", "2026-01-05"): 80.0})
+
+    assert "<li" not in pagina

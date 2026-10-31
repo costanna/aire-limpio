@@ -26,6 +26,8 @@ NOMBRES = {
     "999": "Black Carbon de biomasa",
 }
 UNIDADES = {"6": "mg/m³", "106": "mg/m³", "999": "%"}
+# Límites diarios de la Directiva (UE) 2024/2881, obligatorios en 2030
+LIMITES_DIARIOS = {"8": 50, "10": 45, "9": 25, "1": 50, "6": 4}
 MESES = [
     "enero", "febrero", "marzo", "abril", "mayo", "junio",
     "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre",
@@ -152,6 +154,43 @@ def crear_tabla_resumen(medias):
     return tabla + "</table>\n"
 
 
+def elegir_color(valor, limite):
+    if valor > limite:
+        return "rojo"
+    if valor > limite / 2:
+        return "ambar"
+    return "verde"
+
+
+def crear_termometro(contaminante, valor, fecha):
+    limite = LIMITES_DIARIOS[contaminante]
+    nombre = NOMBRES[contaminante]
+    unidad = UNIDADES.get(contaminante, "µg/m³")
+    # El dibujo no puede pasar del 100 %, aunque la media supere el límite
+    altura = min(100, round(valor / limite * 100))
+
+    termometro = '<li class="termometro ' + elegir_color(valor, limite) + '">\n'
+    termometro = termometro + "<h3>" + nombre + "</h3>\n"
+    termometro = termometro + '<div class="tubo" aria-hidden="true"><div class="nivel" style="height: ' + str(altura) + '%"></div></div>\n'
+    termometro = termometro + '<div class="bulbo" aria-hidden="true"></div>\n'
+    termometro = termometro + '<p class="cifra">' + str(round(valor, 1)) + " <span>" + unidad + "</span></p>\n"
+    termometro = termometro + '<p class="detalle">Límite ' + str(limite) + " · " + escribir_fecha(fecha) + "</p>\n"
+    return termometro + "</li>\n"
+
+
+def crear_termometros(medias):
+    medias_de_ciudad = calcular_medias_de_ciudad(medias)
+    termometros = '<ul class="termometros">\n'
+    for contaminante in LIMITES_DIARIOS:
+        if contaminante not in medias_de_ciudad:
+            continue
+        medias_por_fecha = medias_de_ciudad[contaminante]
+        ultima_fecha = max(medias_por_fecha)
+        valor = medias_por_fecha[ultima_fecha]
+        termometros = termometros + crear_termometro(contaminante, valor, ultima_fecha)
+    return termometros + "</ul>\n"
+
+
 def crear_pagina(medias, avisos):
     fechas = []
     for estacion, contaminante, fecha in medias:
@@ -186,6 +225,7 @@ def crear_pagina(medias, avisos):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aire limpio: calidad del aire en Barcelona</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="estilo.css">
 <script src="paginas.js" defer></script>
 </head>
@@ -196,17 +236,20 @@ def crear_pagina(medias, avisos):
 <p>Lo que han medido las estaciones de la ciudad, hora a hora.</p>
 </header>
 <main>
-<h2>Avisos de NO2</h2>
-<p>Salta un aviso cuando una hora pasa de 200 µg/m³.</p>
 """
-    pagina = pagina + texto_avisos
+    pagina = pagina + "<section>\n<h2>La ciudad, último día con datos</h2>\n"
+    pagina = pagina + crear_termometros(medias)
+    pagina = pagina + '<p class="nota">Cada termómetro se llena hasta el límite diario de la Unión Europea para 2030. Verde hasta la mitad, ámbar por encima y rojo si lo supera. Los colores son de esta página, no un índice oficial.</p>\n</section>\n'
+    pagina = pagina + "<section>\n<h2>Avisos de NO2</h2>\n<p>Salta un aviso cuando una hora pasa de 200 µg/m³.</p>\n"
+    pagina = pagina + texto_avisos + "</section>\n<section>\n"
     pagina = pagina + "<h2>Resumen por contaminante</h2>\n"
     pagina = pagina + "<p>Media de todas las estaciones en el último día con datos, y el día más alto de todo el histórico.</p>\n"
     pagina = pagina + crear_tabla_resumen(medias)
-    pagina = pagina + "<h2>Medias diarias</h2>\n"
+    pagina = pagina + "</section>\n<section>\n<h2>Medias diarias</h2>\n"
     pagina = pagina + "<p>Últimos " + str(DIAS_EN_LA_PAGINA) + " días. Hacen falta al menos 18 horas válidas para calcular una media.</p>\n"
     pagina = pagina + bloques
-    pagina = pagina + """</main>
+    pagina = pagina + """</section>
+</main>
 <footer>
 <p>Datos de <a href="https://opendata-ajuntament.barcelona.cat/data/dataset/qualitat-aire-detall-bcn">Open Data BCN</a> (Ajuntament de Barcelona), licencia CC BY 4.0.</p>
 </footer>

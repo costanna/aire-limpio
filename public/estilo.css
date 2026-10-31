@@ -1,85 +1,176 @@
 body {
   margin: 0;
-  background: #f3f1ea;
-  color: #1f2a2e;
+  background: #eef2f3;
+  color: #14323c;
   font-family: "Segoe UI", Helvetica, Arial, sans-serif;
   line-height: 1.5;
 }
 
-header,
+header {
+  background: #14323c;
+  color: #fff;
+  padding: 2rem 1.25rem;
+}
+
+header > * {
+  max-width: 52rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+h1 {
+  margin-top: 0;
+  margin-bottom: 0;
+  font-size: 2.25rem;
+  letter-spacing: -0.02em;
+}
+
+header p {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+.ciudad {
+  font-size: 0.85rem;
+  color: #a9c3cb;
+}
+
 main,
 footer {
-  max-width: 42rem;
+  max-width: 52rem;
   margin: 0 auto;
   padding: 0 1.25rem;
 }
 
-header {
-  padding-top: 2.5rem;
-}
-
-h1,
-h2,
-summary {
-  font-family: Georgia, "Times New Roman", serif;
-}
-
-h1 {
-  margin: 0;
-  font-size: 3rem;
-  font-weight: normal;
-  color: #14505c;
-}
-
-/* Banda de colores como la de los índices de calidad del aire */
-header::after {
-  content: "";
-  display: block;
-  height: 6px;
-  background: linear-gradient(to right, #3f8f7a 0 40%, #c9a227 40% 70%, #c0662b 70% 90%, #8c2f39 90%);
-}
-
-.ciudad {
-  margin: 0;
-  font-size: 0.85rem;
-  color: #5d6a6d;
+section {
+  margin-top: 1.5rem;
+  padding: 1.25rem;
+  background: #fff;
+  border: 1px solid #d5dee1;
+  border-radius: 6px;
 }
 
 h2 {
-  margin: 2.5rem 0 0;
-  padding-bottom: 0.25rem;
-  border-bottom: 2px solid #1f2a2e;
+  margin: 0 0 0.5rem;
+  font-size: 1.25rem;
+}
+
+.termometros {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-around;
+  gap: 1.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.termometro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 8rem;
+}
+
+.termometro h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1rem;
+}
+
+.verde {
+  --color: #2f8f6b;
+}
+
+.ambar {
+  --color: #d18b0f;
+}
+
+.rojo {
+  --color: #b3322f;
+}
+
+.tubo {
+  display: flex;
+  align-items: flex-end;
+  width: 1.5rem;
+  height: 11rem;
+  padding: 0 0.3rem;
+  box-sizing: border-box;
+  border: 2px solid #14323c;
+  border-bottom: none;
+  border-radius: 1rem 1rem 0 0;
+  /* Rayas de la escala, una cada cuarto del límite */
+  background: repeating-linear-gradient(to top, transparent 0 calc(25% - 1px), #c3d0d4 calc(25% - 1px) 25%);
+}
+
+.nivel {
+  width: 100%;
+  background: var(--color);
+}
+
+.bulbo {
+  width: 2.6rem;
+  height: 2.6rem;
+  margin-top: -0.35rem;
+  box-sizing: border-box;
+  border: 2px solid #14323c;
+  border-radius: 50%;
+  background: var(--color);
+  box-shadow: inset 0 0 0 4px #fff;
+}
+
+.cifra {
+  margin: 0.5rem 0 0;
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: var(--color);
+}
+
+.cifra span {
+  font-size: 0.8rem;
   font-weight: normal;
 }
 
+.detalle {
+  margin: 0;
+  font-size: 0.75rem;
+  text-align: center;
+  color: #5a7079;
+}
+
+.nota {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #5a7079;
+}
+
 details {
-  border-bottom: 1px solid #c9c4b5;
+  border-top: 1px solid #d5dee1;
 }
 
 summary {
   padding: 0.75rem 0;
-  font-size: 1.15rem;
+  font-weight: 600;
   cursor: pointer;
 }
 
 table {
   width: 100%;
-  margin-bottom: 1rem;
+  margin-bottom: 0.75rem;
   border-collapse: collapse;
+  font-size: 0.95rem;
   font-variant-numeric: tabular-nums;
 }
 
 th,
 td {
-  padding: 0.35rem 0.5rem 0.35rem 0;
-  border-bottom: 1px solid #ddd8ca;
+  padding: 0.4rem 0.5rem 0.4rem 0;
+  border-bottom: 1px solid #e3eaec;
   text-align: left;
 }
 
 th {
-  font-size: 0.85rem;
-  font-weight: normal;
-  color: #5d6a6d;
+  font-size: 0.8rem;
+  color: #5a7079;
 }
 
 th:last-child,
@@ -89,49 +180,65 @@ td:last-child {
 }
 
 .vacia {
-  color: #6f7472;
+  color: #6b7f87;
   font-style: italic;
 }
 
 .sin-avisos {
   padding-left: 0.75rem;
-  border-left: 4px solid #3f8f7a;
+  border-left: 4px solid #2f8f6b;
 }
 
 .avisos td {
-  color: #8c2f39;
-}
-
-a {
-  color: #14505c;
-}
-
-footer {
-  padding-top: 1.5rem;
-  padding-bottom: 2rem;
-  font-size: 0.85rem;
-  color: #5d6a6d;
+  color: #b3322f;
 }
 
 nav {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding-bottom: 1rem;
+  padding-bottom: 0.5rem;
   font-size: 0.9rem;
 }
 
 button {
   padding: 0.3rem 0.9rem;
-  border: 1px solid #14505c;
+  border: 1px solid #14323c;
+  border-radius: 4px;
   background: none;
-  color: #14505c;
+  color: #14323c;
   font: inherit;
   cursor: pointer;
 }
 
 button:disabled {
-  border-color: #c9c4b5;
-  color: #6f7472;
+  border-color: #d5dee1;
+  color: #6b7f87;
   cursor: default;
+}
+
+a {
+  color: #14606f;
+}
+
+footer {
+  padding-top: 1rem;
+  padding-bottom: 2rem;
+  font-size: 0.85rem;
+  color: #5a7079;
+}
+
+/* En el móvil caben dos por fila, para no tener que bajar tanto */
+@media (max-width: 30rem) {
+  .termometros {
+    gap: 1.25rem 1rem;
+  }
+
+  .termometro {
+    width: 7rem;
+  }
+
+  .tubo {
+    height: 7rem;
+  }
 }
