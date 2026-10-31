@@ -13,9 +13,19 @@ const paginarTabla = (tabla) => {
 
   const botonAnterior = document.createElement("button");
   botonAnterior.textContent = "Anterior";
+  botonAnterior.dataset.t = "anterior";
+  const palabraPagina = document.createElement("span");
+  palabraPagina.textContent = "Página";
+  palabraPagina.dataset.t = "pagina";
+  const numeroPagina = document.createElement("span");
+  const palabraDe = document.createElement("span");
+  palabraDe.textContent = "de";
+  palabraDe.dataset.t = "de";
   const texto = document.createElement("span");
+  texto.append(palabraPagina, " ", numeroPagina, " ", palabraDe, " " + totalPaginas);
   const botonSiguiente = document.createElement("button");
   botonSiguiente.textContent = "Siguiente";
+  botonSiguiente.dataset.t = "siguiente";
 
   const navegacion = document.createElement("nav");
   navegacion.append(botonAnterior, texto, botonSiguiente);
@@ -27,7 +37,7 @@ const paginarTabla = (tabla) => {
     for (let i = 1; i <= totalFilas; i++) {
       filas[i].hidden = i < primera || i > ultima;
     }
-    texto.textContent = "Página " + paginaActual + " de " + totalPaginas;
+    numeroPagina.textContent = paginaActual;
     botonAnterior.disabled = paginaActual === 1;
     botonSiguiente.disabled = paginaActual === totalPaginas;
   };

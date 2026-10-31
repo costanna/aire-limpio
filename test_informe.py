@@ -116,7 +116,7 @@ def test_la_pagina_solo_muestra_los_ultimos_7_dias():
 
     assert "2026-01-08" in pagina
     assert "2026-01-02" in pagina
-    assert "2026-01-01" not in pagina
+    assert '<summary><time datetime="2026-01-01"' not in pagina
     assert "No hay ningún aviso" in pagina
 
 
@@ -141,8 +141,8 @@ def test_el_resumen_muestra_el_ultimo_dia_y_el_mas_alto():
 
     tabla = crear_tabla_resumen(medias)
 
-    assert "10.0 µg/m³ (6 de enero de 2026)" in tabla
-    assert "30.0 µg/m³ (5 de enero de 2026)" in tabla
+    assert '10.0 µg/m³ (<time datetime="2026-01-06">6 de enero de 2026</time>)' in tabla
+    assert '30.0 µg/m³ (<time datetime="2026-01-05">5 de enero de 2026</time>)' in tabla
 
 
 def test_el_color_del_termometro_depende_del_limite():

@@ -23,7 +23,7 @@ NOMBRES = {
     "110": "PM10*",
     "112": "NOx*",
     "114": "O3*",
-    "999": "Black Carbon de biomasa",
+    "999": "Black Carbon (BB)",
 }
 UNIDADES = {"6": "mg/m³", "106": "mg/m³", "999": "%"}
 # Límites diarios de la Directiva (UE) 2024/2881, obligatorios en 2030
@@ -97,6 +97,11 @@ def escribir_fecha(fecha):
     return str(int(dia)) + " de " + MESES[int(mes) - 1] + " de " + anyo
 
 
+# El navegador usa el atributo datetime para escribir la fecha en cada idioma
+def marcar_fecha(fecha):
+    return '<time datetime="' + fecha + '">' + escribir_fecha(fecha) + "</time>"
+
+
 def crear_tabla_del_dia(medias, fecha_mostrada):
     filas = ""
     hay_medias = False
@@ -106,13 +111,14 @@ def crear_tabla_del_dia(medias, fecha_mostrada):
             continue
         nombre = NOMBRES.get(contaminante, contaminante)
         if media is None:
-            filas = filas + crear_fila_html([estacion, nombre, "sin media"], "vacia")
+            fila = crear_fila_html([estacion, nombre], "vacia")
+            filas = filas + fila.replace("</tr>", '<td data-t="sinMedia">sin media</td></tr>')
         else:
             hay_medias = True
             texto_media = str(round(media, 2)) + " " + UNIDADES.get(contaminante, "µg/m³")
             filas = filas + crear_fila_html([estacion, nombre, texto_media])
 
-    tabla = "<table>\n<tr><th>Estación</th><th>Contaminante</th><th>Media</th></tr>\n"
+    tabla = '<table>\n<tr><th data-t="estacion">Estación</th><th data-t="contaminante">Contaminante</th><th data-t="media">Media</th></tr>\n'
     return tabla + filas + "</table>\n", hay_medias
 
 
@@ -140,16 +146,18 @@ def calcular_medias_de_ciudad(medias):
 
 def crear_tabla_resumen(medias):
     medias_de_ciudad = calcular_medias_de_ciudad(medias)
-    tabla = "<table>\n<tr><th>Contaminante</th><th>Último día con datos</th><th>Día con la media más alta</th></tr>\n"
+    tabla = '<table>\n<tr><th data-t="contaminante">Contaminante</th><th data-t="ultimoDia">Último día con datos</th><th data-t="diaMaximo">Día con la media más alta</th></tr>\n'
 
     for contaminante, medias_por_fecha in medias_de_ciudad.items():
         ultima_fecha = max(medias_por_fecha)
         fecha_maxima = max(medias_por_fecha, key=medias_por_fecha.get)
         unidad = UNIDADES.get(contaminante, "µg/m³")
-        ultima = str(round(medias_por_fecha[ultima_fecha], 2)) + " " + unidad + " (" + escribir_fecha(ultima_fecha) + ")"
-        maxima = str(round(medias_por_fecha[fecha_maxima], 2)) + " " + unidad + " (" + escribir_fecha(fecha_maxima) + ")"
+        ultima = str(round(medias_por_fecha[ultima_fecha], 2)) + " " + unidad
+        maxima = str(round(medias_por_fecha[fecha_maxima], 2)) + " " + unidad
         nombre = NOMBRES.get(contaminante, contaminante)
-        tabla = tabla + crear_fila_html([nombre, ultima, maxima])
+        tabla = tabla + "<tr><td>" + nombre + "</td>"
+        tabla = tabla + "<td>" + ultima + " (" + marcar_fecha(ultima_fecha) + ")</td>"
+        tabla = tabla + "<td>" + maxima + " (" + marcar_fecha(fecha_maxima) + ")</td></tr>\n"
 
     return tabla + "</table>\n"
 
@@ -174,7 +182,7 @@ def crear_termometro(contaminante, valor, fecha):
     termometro = termometro + '<div class="tubo" aria-hidden="true"><div class="nivel" style="height: ' + str(altura) + '%"></div></div>\n'
     termometro = termometro + '<div class="bulbo" aria-hidden="true"></div>\n'
     termometro = termometro + '<p class="cifra">' + str(round(valor, 1)) + " <span>" + unidad + "</span></p>\n"
-    termometro = termometro + '<p class="detalle">Límite ' + str(limite) + " · " + escribir_fecha(fecha) + "</p>\n"
+    termometro = termometro + '<p class="detalle"><span data-t="limite">Límite</span> ' + str(limite) + " · " + marcar_fecha(fecha) + "</p>\n"
     return termometro + "</li>\n"
 
 
@@ -209,12 +217,12 @@ def crear_pagina(medias, avisos):
             abierto = " open"
             ya_hay_uno_abierto = True
         bloques = bloques + "<details" + abierto + ">\n"
-        bloques = bloques + '<summary><time datetime="' + fecha + '">' + escribir_fecha(fecha) + "</time></summary>\n"
+        bloques = bloques + "<summary>" + marcar_fecha(fecha) + "</summary>\n"
         bloques = bloques + tabla + "</details>\n"
 
-    texto_avisos = '<p class="sin-avisos">No hay ningún aviso.</p>\n'
+    texto_avisos = '<p class="sin-avisos" data-t="sinAvisos">No hay ningún aviso.</p>\n'
     if len(avisos) > 0:
-        texto_avisos = '<table class="avisos">\n<tr><th>Fecha</th><th>Estación</th><th>Hora</th><th>NO2 (µg/m³)</th></tr>\n'
+        texto_avisos = '<table class="avisos">\n<tr><th data-t="fecha">Fecha</th><th data-t="estacion">Estación</th><th data-t="hora">Hora</th><th>NO2 (µg/m³)</th></tr>\n'
         for estacion, contaminante, fecha, hora, valor in avisos:
             texto_avisos = texto_avisos + crear_fila_html([fecha, estacion, hora, valor])
         texto_avisos = texto_avisos + "</table>\n"
@@ -229,33 +237,37 @@ def crear_pagina(medias, avisos):
 <link rel="stylesheet" href="estilo.css">
 <script src="tema.js"></script>
 <script src="paginas.js" defer></script>
+<script src="idiomas.js" defer></script>
 </head>
 <body>
 <header>
 <div class="controles">
-<button type="button" id="boton-tema">Modo oscuro</button>
+<button type="button" data-idioma="es">ES</button>
+<button type="button" data-idioma="ca">CA</button>
+<button type="button" data-idioma="en">EN</button>
+<button type="button" id="boton-tema" data-t="tema">Modo oscuro</button>
 </div>
-<p class="ciudad">Barcelona · estaciones de medición</p>
+<p class="ciudad" data-t="ciudad">Barcelona · estaciones de medición</p>
 <h1>Aire limpio</h1>
-<p>Lo que han medido las estaciones de la ciudad, hora a hora.</p>
+<p data-t="lema">Lo que han medido las estaciones de la ciudad, hora a hora.</p>
 </header>
 <main>
 """
-    pagina = pagina + "<section>\n<h2>La ciudad, último día con datos</h2>\n"
+    pagina = pagina + '<section>\n<h2 data-t="ciudadHoy">La ciudad, último día con datos</h2>\n'
     pagina = pagina + crear_termometros(medias)
-    pagina = pagina + '<p class="nota">Cada termómetro se llena hasta el límite diario de la Unión Europea para 2030. Verde hasta la mitad, ámbar por encima y rojo si lo supera. Los colores son de esta página, no un índice oficial.</p>\n</section>\n'
-    pagina = pagina + "<section>\n<h2>Avisos de NO2</h2>\n<p>Salta un aviso cuando una hora pasa de 200 µg/m³.</p>\n"
+    pagina = pagina + '<p class="nota" data-t="notaTermometros">Cada termómetro se llena hasta el límite diario de la Unión Europea para 2030. Verde hasta la mitad, ámbar por encima y rojo si lo supera. Los colores son de esta página, no un índice oficial.</p>\n</section>\n'
+    pagina = pagina + '<section>\n<h2 data-t="avisos">Avisos de NO2</h2>\n<p data-t="textoAvisos">Salta un aviso cuando una hora pasa de 200 µg/m³.</p>\n'
     pagina = pagina + texto_avisos + "</section>\n<section>\n"
-    pagina = pagina + "<h2>Resumen por contaminante</h2>\n"
-    pagina = pagina + "<p>Media de todas las estaciones en el último día con datos, y el día más alto de todo el histórico.</p>\n"
+    pagina = pagina + '<h2 data-t="resumen">Resumen por contaminante</h2>\n'
+    pagina = pagina + '<p data-t="textoResumen">Media de todas las estaciones en el último día con datos, y el día más alto de todo el histórico.</p>\n'
     pagina = pagina + crear_tabla_resumen(medias)
-    pagina = pagina + "</section>\n<section>\n<h2>Medias diarias</h2>\n"
-    pagina = pagina + "<p>Últimos " + str(DIAS_EN_LA_PAGINA) + " días. Hacen falta al menos 18 horas válidas para calcular una media.</p>\n"
+    pagina = pagina + '</section>\n<section>\n<h2 data-t="medias">Medias diarias</h2>\n'
+    pagina = pagina + '<p data-t="textoMedias">Últimos ' + str(DIAS_EN_LA_PAGINA) + " días. Hacen falta al menos 18 horas válidas para calcular una media.</p>\n"
     pagina = pagina + bloques
     pagina = pagina + """</section>
 </main>
 <footer>
-<p>Datos de <a href="https://opendata-ajuntament.barcelona.cat/data/dataset/qualitat-aire-detall-bcn">Open Data BCN</a> (Ajuntament de Barcelona), licencia CC BY 4.0.</p>
+<p><span data-t="datosDe">Datos de</span> <a href="https://opendata-ajuntament.barcelona.cat/data/dataset/qualitat-aire-detall-bcn">Open Data BCN</a> (Ajuntament de Barcelona), <span data-t="licencia">licencia</span> CC BY 4.0.</p>
 <p><a href="https://annacosta-data.vercel.app">@costanna</a></p>
 </footer>
 </body>

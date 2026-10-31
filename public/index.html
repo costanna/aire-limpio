@@ -8,169 +8,173 @@
 <link rel="stylesheet" href="estilo.css">
 <script src="tema.js"></script>
 <script src="paginas.js" defer></script>
+<script src="idiomas.js" defer></script>
 </head>
 <body>
 <header>
 <div class="controles">
-<button type="button" id="boton-tema">Modo oscuro</button>
+<button type="button" data-idioma="es">ES</button>
+<button type="button" data-idioma="ca">CA</button>
+<button type="button" data-idioma="en">EN</button>
+<button type="button" id="boton-tema" data-t="tema">Modo oscuro</button>
 </div>
-<p class="ciudad">Barcelona · estaciones de medición</p>
+<p class="ciudad" data-t="ciudad">Barcelona · estaciones de medición</p>
 <h1>Aire limpio</h1>
-<p>Lo que han medido las estaciones de la ciudad, hora a hora.</p>
+<p data-t="lema">Lo que han medido las estaciones de la ciudad, hora a hora.</p>
 </header>
 <main>
 <section>
-<h2>La ciudad, último día con datos</h2>
+<h2 data-t="ciudadHoy">La ciudad, último día con datos</h2>
 <ul class="termometros">
 <li class="termometro verde">
 <h3>NO2</h3>
 <div class="tubo" aria-hidden="true"><div class="nivel" style="height: 42%"></div></div>
 <div class="bulbo" aria-hidden="true"></div>
 <p class="cifra">20.8 <span>µg/m³</span></p>
-<p class="detalle">Límite 50 · 23 de diciembre de 2026</p>
+<p class="detalle"><span data-t="limite">Límite</span> 50 · <time datetime="2026-12-23">23 de diciembre de 2026</time></p>
 </li>
 <li class="termometro verde">
 <h3>PM10</h3>
 <div class="tubo" aria-hidden="true"><div class="nivel" style="height: 25%"></div></div>
 <div class="bulbo" aria-hidden="true"></div>
 <p class="cifra">11.2 <span>µg/m³</span></p>
-<p class="detalle">Límite 45 · 23 de diciembre de 2026</p>
+<p class="detalle"><span data-t="limite">Límite</span> 45 · <time datetime="2026-12-23">23 de diciembre de 2026</time></p>
 </li>
 <li class="termometro verde">
 <h3>PM2.5</h3>
 <div class="tubo" aria-hidden="true"><div class="nivel" style="height: 14%"></div></div>
 <div class="bulbo" aria-hidden="true"></div>
 <p class="cifra">3.4 <span>µg/m³</span></p>
-<p class="detalle">Límite 25 · 23 de diciembre de 2026</p>
+<p class="detalle"><span data-t="limite">Límite</span> 25 · <time datetime="2026-12-23">23 de diciembre de 2026</time></p>
 </li>
 <li class="termometro verde">
 <h3>SO2</h3>
 <div class="tubo" aria-hidden="true"><div class="nivel" style="height: 3%"></div></div>
 <div class="bulbo" aria-hidden="true"></div>
 <p class="cifra">1.3 <span>µg/m³</span></p>
-<p class="detalle">Límite 50 · 23 de diciembre de 2026</p>
+<p class="detalle"><span data-t="limite">Límite</span> 50 · <time datetime="2026-12-23">23 de diciembre de 2026</time></p>
 </li>
 <li class="termometro verde">
 <h3>CO</h3>
 <div class="tubo" aria-hidden="true"><div class="nivel" style="height: 6%"></div></div>
 <div class="bulbo" aria-hidden="true"></div>
 <p class="cifra">0.2 <span>mg/m³</span></p>
-<p class="detalle">Límite 4 · 23 de diciembre de 2026</p>
+<p class="detalle"><span data-t="limite">Límite</span> 4 · <time datetime="2026-12-23">23 de diciembre de 2026</time></p>
 </li>
 </ul>
-<p class="nota">Cada termómetro se llena hasta el límite diario de la Unión Europea para 2030. Verde hasta la mitad, ámbar por encima y rojo si lo supera. Los colores son de esta página, no un índice oficial.</p>
+<p class="nota" data-t="notaTermometros">Cada termómetro se llena hasta el límite diario de la Unión Europea para 2030. Verde hasta la mitad, ámbar por encima y rojo si lo supera. Los colores son de esta página, no un índice oficial.</p>
 </section>
 <section>
-<h2>Avisos de NO2</h2>
-<p>Salta un aviso cuando una hora pasa de 200 µg/m³.</p>
-<p class="sin-avisos">No hay ningún aviso.</p>
+<h2 data-t="avisos">Avisos de NO2</h2>
+<p data-t="textoAvisos">Salta un aviso cuando una hora pasa de 200 µg/m³.</p>
+<p class="sin-avisos" data-t="sinAvisos">No hay ningún aviso.</p>
 </section>
 <section>
-<h2>Resumen por contaminante</h2>
-<p>Media de todas las estaciones en el último día con datos, y el día más alto de todo el histórico.</p>
+<h2 data-t="resumen">Resumen por contaminante</h2>
+<p data-t="textoResumen">Media de todas las estaciones en el último día con datos, y el día más alto de todo el histórico.</p>
 <table>
-<tr><th>Contaminante</th><th>Último día con datos</th><th>Día con la media más alta</th></tr>
-<tr class=""><td>PM10</td><td>11.15 µg/m³ (23 de diciembre de 2026)</td><td>11.15 µg/m³ (23 de diciembre de 2026)</td></tr>
-<tr class=""><td>NOx</td><td>29.31 µg/m³ (23 de diciembre de 2026)</td><td>29.31 µg/m³ (23 de diciembre de 2026)</td></tr>
-<tr class=""><td>NO</td><td>6.13 µg/m³ (23 de diciembre de 2026)</td><td>6.13 µg/m³ (23 de diciembre de 2026)</td></tr>
-<tr class=""><td>NO2</td><td>20.76 µg/m³ (23 de diciembre de 2026)</td><td>20.76 µg/m³ (23 de diciembre de 2026)</td></tr>
-<tr class=""><td>SO2</td><td>1.31 µg/m³ (23 de diciembre de 2026)</td><td>1.31 µg/m³ (23 de diciembre de 2026)</td></tr>
-<tr class=""><td>O3</td><td>49.35 µg/m³ (23 de diciembre de 2026)</td><td>58.1 µg/m³ (21 de diciembre de 2026)</td></tr>
-<tr class=""><td>Black Carbon</td><td>356.29 µg/m³ (23 de diciembre de 2026)</td><td>509.04 µg/m³ (22 de diciembre de 2026)</td></tr>
-<tr class=""><td>CO</td><td>0.22 mg/m³ (23 de diciembre de 2026)</td><td>0.23 mg/m³ (22 de diciembre de 2026)</td></tr>
-<tr class=""><td>PM2.5</td><td>3.44 µg/m³ (23 de diciembre de 2026)</td><td>3.44 µg/m³ (23 de diciembre de 2026)</td></tr>
-<tr class=""><td>901</td><td>0.0 µg/m³ (23 de diciembre de 2026)</td><td>0.0 µg/m³ (21 de diciembre de 2026)</td></tr>
-<tr class=""><td>Black Carbon de biomasa</td><td>24.53 % (23 de diciembre de 2026)</td><td>24.53 % (23 de diciembre de 2026)</td></tr>
-<tr class=""><td>11</td><td>1.94 µg/m³ (23 de diciembre de 2026)</td><td>1.94 µg/m³ (23 de diciembre de 2026)</td></tr>
-<tr class=""><td>SO2*</td><td>0.95 µg/m³ (23 de diciembre de 2026)</td><td>0.95 µg/m³ (23 de diciembre de 2026)</td></tr>
-<tr class=""><td>NO2*</td><td>15.84 µg/m³ (23 de diciembre de 2026)</td><td>15.84 µg/m³ (23 de diciembre de 2026)</td></tr>
-<tr class=""><td>PM2.5*</td><td>2.44 µg/m³ (23 de diciembre de 2026)</td><td>2.44 µg/m³ (23 de diciembre de 2026)</td></tr>
-<tr class=""><td>PM10*</td><td>5.5 µg/m³ (23 de diciembre de 2026)</td><td>5.5 µg/m³ (23 de diciembre de 2026)</td></tr>
-<tr class=""><td>111</td><td>1.78 µg/m³ (23 de diciembre de 2026)</td><td>1.78 µg/m³ (23 de diciembre de 2026)</td></tr>
-<tr class=""><td>NOx*</td><td>17.45 µg/m³ (23 de diciembre de 2026)</td><td>17.45 µg/m³ (23 de diciembre de 2026)</td></tr>
-<tr class=""><td>O3*</td><td>55.95 µg/m³ (23 de diciembre de 2026)</td><td>63.85 µg/m³ (21 de diciembre de 2026)</td></tr>
+<tr><th data-t="contaminante">Contaminante</th><th data-t="ultimoDia">Último día con datos</th><th data-t="diaMaximo">Día con la media más alta</th></tr>
+<tr><td>PM10</td><td>11.15 µg/m³ (<time datetime="2026-12-23">23 de diciembre de 2026</time>)</td><td>11.15 µg/m³ (<time datetime="2026-12-23">23 de diciembre de 2026</time>)</td></tr>
+<tr><td>NOx</td><td>29.31 µg/m³ (<time datetime="2026-12-23">23 de diciembre de 2026</time>)</td><td>29.31 µg/m³ (<time datetime="2026-12-23">23 de diciembre de 2026</time>)</td></tr>
+<tr><td>NO</td><td>6.13 µg/m³ (<time datetime="2026-12-23">23 de diciembre de 2026</time>)</td><td>6.13 µg/m³ (<time datetime="2026-12-23">23 de diciembre de 2026</time>)</td></tr>
+<tr><td>NO2</td><td>20.76 µg/m³ (<time datetime="2026-12-23">23 de diciembre de 2026</time>)</td><td>20.76 µg/m³ (<time datetime="2026-12-23">23 de diciembre de 2026</time>)</td></tr>
+<tr><td>SO2</td><td>1.31 µg/m³ (<time datetime="2026-12-23">23 de diciembre de 2026</time>)</td><td>1.31 µg/m³ (<time datetime="2026-12-23">23 de diciembre de 2026</time>)</td></tr>
+<tr><td>O3</td><td>49.35 µg/m³ (<time datetime="2026-12-23">23 de diciembre de 2026</time>)</td><td>58.1 µg/m³ (<time datetime="2026-12-21">21 de diciembre de 2026</time>)</td></tr>
+<tr><td>Black Carbon</td><td>356.29 µg/m³ (<time datetime="2026-12-23">23 de diciembre de 2026</time>)</td><td>509.04 µg/m³ (<time datetime="2026-12-22">22 de diciembre de 2026</time>)</td></tr>
+<tr><td>CO</td><td>0.22 mg/m³ (<time datetime="2026-12-23">23 de diciembre de 2026</time>)</td><td>0.23 mg/m³ (<time datetime="2026-12-22">22 de diciembre de 2026</time>)</td></tr>
+<tr><td>PM2.5</td><td>3.44 µg/m³ (<time datetime="2026-12-23">23 de diciembre de 2026</time>)</td><td>3.44 µg/m³ (<time datetime="2026-12-23">23 de diciembre de 2026</time>)</td></tr>
+<tr><td>901</td><td>0.0 µg/m³ (<time datetime="2026-12-23">23 de diciembre de 2026</time>)</td><td>0.0 µg/m³ (<time datetime="2026-12-21">21 de diciembre de 2026</time>)</td></tr>
+<tr><td>Black Carbon (BB)</td><td>24.53 % (<time datetime="2026-12-23">23 de diciembre de 2026</time>)</td><td>24.53 % (<time datetime="2026-12-23">23 de diciembre de 2026</time>)</td></tr>
+<tr><td>11</td><td>1.94 µg/m³ (<time datetime="2026-12-23">23 de diciembre de 2026</time>)</td><td>1.94 µg/m³ (<time datetime="2026-12-23">23 de diciembre de 2026</time>)</td></tr>
+<tr><td>SO2*</td><td>0.95 µg/m³ (<time datetime="2026-12-23">23 de diciembre de 2026</time>)</td><td>0.95 µg/m³ (<time datetime="2026-12-23">23 de diciembre de 2026</time>)</td></tr>
+<tr><td>NO2*</td><td>15.84 µg/m³ (<time datetime="2026-12-23">23 de diciembre de 2026</time>)</td><td>15.84 µg/m³ (<time datetime="2026-12-23">23 de diciembre de 2026</time>)</td></tr>
+<tr><td>PM2.5*</td><td>2.44 µg/m³ (<time datetime="2026-12-23">23 de diciembre de 2026</time>)</td><td>2.44 µg/m³ (<time datetime="2026-12-23">23 de diciembre de 2026</time>)</td></tr>
+<tr><td>PM10*</td><td>5.5 µg/m³ (<time datetime="2026-12-23">23 de diciembre de 2026</time>)</td><td>5.5 µg/m³ (<time datetime="2026-12-23">23 de diciembre de 2026</time>)</td></tr>
+<tr><td>111</td><td>1.78 µg/m³ (<time datetime="2026-12-23">23 de diciembre de 2026</time>)</td><td>1.78 µg/m³ (<time datetime="2026-12-23">23 de diciembre de 2026</time>)</td></tr>
+<tr><td>NOx*</td><td>17.45 µg/m³ (<time datetime="2026-12-23">23 de diciembre de 2026</time>)</td><td>17.45 µg/m³ (<time datetime="2026-12-23">23 de diciembre de 2026</time>)</td></tr>
+<tr><td>O3*</td><td>55.95 µg/m³ (<time datetime="2026-12-23">23 de diciembre de 2026</time>)</td><td>63.85 µg/m³ (<time datetime="2026-12-21">21 de diciembre de 2026</time>)</td></tr>
 </table>
 </section>
 <section>
-<h2>Medias diarias</h2>
-<p>Últimos 7 días. Hacen falta al menos 18 horas válidas para calcular una media.</p>
+<h2 data-t="medias">Medias diarias</h2>
+<p data-t="textoMedias">Últimos 7 días. Hacen falta al menos 18 horas válidas para calcular una media.</p>
 <details>
 <summary><time datetime="2026-12-24">24 de diciembre de 2026</time></summary>
 <table>
-<tr><th>Estación</th><th>Contaminante</th><th>Media</th></tr>
-<tr class="vacia"><td>004</td><td>PM10</td><td>sin media</td></tr>
-<tr class="vacia"><td>004</td><td>NOx</td><td>sin media</td></tr>
-<tr class="vacia"><td>004</td><td>NO</td><td>sin media</td></tr>
-<tr class="vacia"><td>004</td><td>NO2</td><td>sin media</td></tr>
-<tr class="vacia"><td>042</td><td>NOx</td><td>sin media</td></tr>
-<tr class="vacia"><td>042</td><td>NO</td><td>sin media</td></tr>
-<tr class="vacia"><td>042</td><td>NO2</td><td>sin media</td></tr>
-<tr class="vacia"><td>043</td><td>SO2</td><td>sin media</td></tr>
-<tr class="vacia"><td>043</td><td>PM10</td><td>sin media</td></tr>
-<tr class="vacia"><td>043</td><td>O3</td><td>sin media</td></tr>
-<tr class="vacia"><td>043</td><td>Black Carbon</td><td>sin media</td></tr>
-<tr class="vacia"><td>043</td><td>CO</td><td>sin media</td></tr>
-<tr class="vacia"><td>043</td><td>NO</td><td>sin media</td></tr>
-<tr class="vacia"><td>043</td><td>NO2</td><td>sin media</td></tr>
-<tr class="vacia"><td>043</td><td>PM2.5</td><td>sin media</td></tr>
-<tr class="vacia"><td>043</td><td>901</td><td>sin media</td></tr>
-<tr class="vacia"><td>043</td><td>Black Carbon de biomasa</td><td>sin media</td></tr>
-<tr class="vacia"><td>044</td><td>SO2</td><td>sin media</td></tr>
-<tr class="vacia"><td>044</td><td>NOx</td><td>sin media</td></tr>
-<tr class="vacia"><td>044</td><td>O3</td><td>sin media</td></tr>
-<tr class="vacia"><td>044</td><td>NO</td><td>sin media</td></tr>
-<tr class="vacia"><td>044</td><td>NO2</td><td>sin media</td></tr>
-<tr class="vacia"><td>050</td><td>NOx</td><td>sin media</td></tr>
-<tr class="vacia"><td>050</td><td>O3</td><td>sin media</td></tr>
-<tr class="vacia"><td>050</td><td>NO</td><td>sin media</td></tr>
-<tr class="vacia"><td>050</td><td>NO2</td><td>sin media</td></tr>
-<tr class="vacia"><td>054</td><td>SO2</td><td>sin media</td></tr>
-<tr class="vacia"><td>054</td><td>PM10</td><td>sin media</td></tr>
-<tr class="vacia"><td>054</td><td>11</td><td>sin media</td></tr>
-<tr class="vacia"><td>054</td><td>NOx</td><td>sin media</td></tr>
-<tr class="vacia"><td>054</td><td>O3</td><td>sin media</td></tr>
-<tr class="vacia"><td>054</td><td>Black Carbon</td><td>sin media</td></tr>
-<tr class="vacia"><td>054</td><td>CO</td><td>sin media</td></tr>
-<tr class="vacia"><td>054</td><td>NO</td><td>sin media</td></tr>
-<tr class="vacia"><td>054</td><td>NO2</td><td>sin media</td></tr>
-<tr class="vacia"><td>054</td><td>PM2.5</td><td>sin media</td></tr>
-<tr class="vacia"><td>054</td><td>901</td><td>sin media</td></tr>
-<tr class="vacia"><td>054</td><td>Black Carbon de biomasa</td><td>sin media</td></tr>
-<tr class="vacia"><td>057</td><td>SO2</td><td>sin media</td></tr>
-<tr class="vacia"><td>057</td><td>PM10</td><td>sin media</td></tr>
-<tr class="vacia"><td>057</td><td>SO2*</td><td>sin media</td></tr>
-<tr class="vacia"><td>057</td><td>NO*</td><td>sin media</td></tr>
-<tr class="vacia"><td>057</td><td>NO2*</td><td>sin media</td></tr>
-<tr class="vacia"><td>057</td><td>PM2.5*</td><td>sin media</td></tr>
-<tr class="vacia"><td>057</td><td>11</td><td>sin media</td></tr>
-<tr class="vacia"><td>057</td><td>PM10*</td><td>sin media</td></tr>
-<tr class="vacia"><td>057</td><td>111</td><td>sin media</td></tr>
-<tr class="vacia"><td>057</td><td>NOx*</td><td>sin media</td></tr>
-<tr class="vacia"><td>057</td><td>O3*</td><td>sin media</td></tr>
-<tr class="vacia"><td>057</td><td>NOx</td><td>sin media</td></tr>
-<tr class="vacia"><td>057</td><td>O3</td><td>sin media</td></tr>
-<tr class="vacia"><td>057</td><td>NO</td><td>sin media</td></tr>
-<tr class="vacia"><td>057</td><td>NO2</td><td>sin media</td></tr>
-<tr class="vacia"><td>057</td><td>PM2.5</td><td>sin media</td></tr>
-<tr class="vacia"><td>058</td><td>PM10</td><td>sin media</td></tr>
-<tr class="vacia"><td>058</td><td>NOx</td><td>sin media</td></tr>
-<tr class="vacia"><td>058</td><td>O3</td><td>sin media</td></tr>
-<tr class="vacia"><td>058</td><td>NO</td><td>sin media</td></tr>
-<tr class="vacia"><td>058</td><td>NO2</td><td>sin media</td></tr>
-<tr class="vacia"><td>060</td><td>SO2</td><td>sin media</td></tr>
-<tr class="vacia"><td>060</td><td>PM10</td><td>sin media</td></tr>
-<tr class="vacia"><td>060</td><td>NOx</td><td>sin media</td></tr>
-<tr class="vacia"><td>060</td><td>O3</td><td>sin media</td></tr>
-<tr class="vacia"><td>060</td><td>CO</td><td>sin media</td></tr>
-<tr class="vacia"><td>060</td><td>NO</td><td>sin media</td></tr>
-<tr class="vacia"><td>060</td><td>NO2</td><td>sin media</td></tr>
-<tr class="vacia"><td>060</td><td>PM2.5</td><td>sin media</td></tr>
+<tr><th data-t="estacion">Estación</th><th data-t="contaminante">Contaminante</th><th data-t="media">Media</th></tr>
+<tr class="vacia"><td>004</td><td>PM10</td><td data-t="sinMedia">sin media</td></tr>
+<tr class="vacia"><td>004</td><td>NOx</td><td data-t="sinMedia">sin media</td></tr>
+<tr class="vacia"><td>004</td><td>NO</td><td data-t="sinMedia">sin media</td></tr>
+<tr class="vacia"><td>004</td><td>NO2</td><td data-t="sinMedia">sin media</td></tr>
+<tr class="vacia"><td>042</td><td>NOx</td><td data-t="sinMedia">sin media</td></tr>
+<tr class="vacia"><td>042</td><td>NO</td><td data-t="sinMedia">sin media</td></tr>
+<tr class="vacia"><td>042</td><td>NO2</td><td data-t="sinMedia">sin media</td></tr>
+<tr class="vacia"><td>043</td><td>SO2</td><td data-t="sinMedia">sin media</td></tr>
+<tr class="vacia"><td>043</td><td>PM10</td><td data-t="sinMedia">sin media</td></tr>
+<tr class="vacia"><td>043</td><td>O3</td><td data-t="sinMedia">sin media</td></tr>
+<tr class="vacia"><td>043</td><td>Black Carbon</td><td data-t="sinMedia">sin media</td></tr>
+<tr class="vacia"><td>043</td><td>CO</td><td data-t="sinMedia">sin media</td></tr>
+<tr class="vacia"><td>043</td><td>NO</td><td data-t="sinMedia">sin media</td></tr>
+<tr class="vacia"><td>043</td><td>NO2</td><td data-t="sinMedia">sin media</td></tr>
+<tr class="vacia"><td>043</td><td>PM2.5</td><td data-t="sinMedia">sin media</td></tr>
+<tr class="vacia"><td>043</td><td>901</td><td data-t="sinMedia">sin media</td></tr>
+<tr class="vacia"><td>043</td><td>Black Carbon (BB)</td><td data-t="sinMedia">sin media</td></tr>
+<tr class="vacia"><td>044</td><td>SO2</td><td data-t="sinMedia">sin media</td></tr>
+<tr class="vacia"><td>044</td><td>NOx</td><td data-t="sinMedia">sin media</td></tr>
+<tr class="vacia"><td>044</td><td>O3</td><td data-t="sinMedia">sin media</td></tr>
+<tr class="vacia"><td>044</td><td>NO</td><td data-t="sinMedia">sin media</td></tr>
+<tr class="vacia"><td>044</td><td>NO2</td><td data-t="sinMedia">sin media</td></tr>
+<tr class="vacia"><td>050</td><td>NOx</td><td data-t="sinMedia">sin media</td></tr>
+<tr class="vacia"><td>050</td><td>O3</td><td data-t="sinMedia">sin media</td></tr>
+<tr class="vacia"><td>050</td><td>NO</td><td data-t="sinMedia">sin media</td></tr>
+<tr class="vacia"><td>050</td><td>NO2</td><td data-t="sinMedia">sin media</td></tr>
+<tr class="vacia"><td>054</td><td>SO2</td><td data-t="sinMedia">sin media</td></tr>
+<tr class="vacia"><td>054</td><td>PM10</td><td data-t="sinMedia">sin media</td></tr>
+<tr class="vacia"><td>054</td><td>11</td><td data-t="sinMedia">sin media</td></tr>
+<tr class="vacia"><td>054</td><td>NOx</td><td data-t="sinMedia">sin media</td></tr>
+<tr class="vacia"><td>054</td><td>O3</td><td data-t="sinMedia">sin media</td></tr>
+<tr class="vacia"><td>054</td><td>Black Carbon</td><td data-t="sinMedia">sin media</td></tr>
+<tr class="vacia"><td>054</td><td>CO</td><td data-t="sinMedia">sin media</td></tr>
+<tr class="vacia"><td>054</td><td>NO</td><td data-t="sinMedia">sin media</td></tr>
+<tr class="vacia"><td>054</td><td>NO2</td><td data-t="sinMedia">sin media</td></tr>
+<tr class="vacia"><td>054</td><td>PM2.5</td><td data-t="sinMedia">sin media</td></tr>
+<tr class="vacia"><td>054</td><td>901</td><td data-t="sinMedia">sin media</td></tr>
+<tr class="vacia"><td>054</td><td>Black Carbon (BB)</td><td data-t="sinMedia">sin media</td></tr>
+<tr class="vacia"><td>057</td><td>SO2</td><td data-t="sinMedia">sin media</td></tr>
+<tr class="vacia"><td>057</td><td>PM10</td><td data-t="sinMedia">sin media</td></tr>
+<tr class="vacia"><td>057</td><td>SO2*</td><td data-t="sinMedia">sin media</td></tr>
+<tr class="vacia"><td>057</td><td>NO*</td><td data-t="sinMedia">sin media</td></tr>
+<tr class="vacia"><td>057</td><td>NO2*</td><td data-t="sinMedia">sin media</td></tr>
+<tr class="vacia"><td>057</td><td>PM2.5*</td><td data-t="sinMedia">sin media</td></tr>
+<tr class="vacia"><td>057</td><td>11</td><td data-t="sinMedia">sin media</td></tr>
+<tr class="vacia"><td>057</td><td>PM10*</td><td data-t="sinMedia">sin media</td></tr>
+<tr class="vacia"><td>057</td><td>111</td><td data-t="sinMedia">sin media</td></tr>
+<tr class="vacia"><td>057</td><td>NOx*</td><td data-t="sinMedia">sin media</td></tr>
+<tr class="vacia"><td>057</td><td>O3*</td><td data-t="sinMedia">sin media</td></tr>
+<tr class="vacia"><td>057</td><td>NOx</td><td data-t="sinMedia">sin media</td></tr>
+<tr class="vacia"><td>057</td><td>O3</td><td data-t="sinMedia">sin media</td></tr>
+<tr class="vacia"><td>057</td><td>NO</td><td data-t="sinMedia">sin media</td></tr>
+<tr class="vacia"><td>057</td><td>NO2</td><td data-t="sinMedia">sin media</td></tr>
+<tr class="vacia"><td>057</td><td>PM2.5</td><td data-t="sinMedia">sin media</td></tr>
+<tr class="vacia"><td>058</td><td>PM10</td><td data-t="sinMedia">sin media</td></tr>
+<tr class="vacia"><td>058</td><td>NOx</td><td data-t="sinMedia">sin media</td></tr>
+<tr class="vacia"><td>058</td><td>O3</td><td data-t="sinMedia">sin media</td></tr>
+<tr class="vacia"><td>058</td><td>NO</td><td data-t="sinMedia">sin media</td></tr>
+<tr class="vacia"><td>058</td><td>NO2</td><td data-t="sinMedia">sin media</td></tr>
+<tr class="vacia"><td>060</td><td>SO2</td><td data-t="sinMedia">sin media</td></tr>
+<tr class="vacia"><td>060</td><td>PM10</td><td data-t="sinMedia">sin media</td></tr>
+<tr class="vacia"><td>060</td><td>NOx</td><td data-t="sinMedia">sin media</td></tr>
+<tr class="vacia"><td>060</td><td>O3</td><td data-t="sinMedia">sin media</td></tr>
+<tr class="vacia"><td>060</td><td>CO</td><td data-t="sinMedia">sin media</td></tr>
+<tr class="vacia"><td>060</td><td>NO</td><td data-t="sinMedia">sin media</td></tr>
+<tr class="vacia"><td>060</td><td>NO2</td><td data-t="sinMedia">sin media</td></tr>
+<tr class="vacia"><td>060</td><td>PM2.5</td><td data-t="sinMedia">sin media</td></tr>
 </table>
 </details>
 <details open>
 <summary><time datetime="2026-12-23">23 de diciembre de 2026</time></summary>
 <table>
-<tr><th>Estación</th><th>Contaminante</th><th>Media</th></tr>
+<tr><th data-t="estacion">Estación</th><th data-t="contaminante">Contaminante</th><th data-t="media">Media</th></tr>
 <tr class=""><td>004</td><td>PM10</td><td>24.42 µg/m³</td></tr>
 <tr class=""><td>004</td><td>NOx</td><td>35.08 µg/m³</td></tr>
 <tr class=""><td>004</td><td>NO</td><td>4.88 µg/m³</td></tr>
@@ -178,16 +182,16 @@
 <tr class=""><td>042</td><td>NOx</td><td>16.88 µg/m³</td></tr>
 <tr class=""><td>042</td><td>NO</td><td>2.46 µg/m³</td></tr>
 <tr class=""><td>042</td><td>NO2</td><td>13.25 µg/m³</td></tr>
-<tr class="vacia"><td>043</td><td>SO2</td><td>sin media</td></tr>
-<tr class="vacia"><td>043</td><td>PM10</td><td>sin media</td></tr>
+<tr class="vacia"><td>043</td><td>SO2</td><td data-t="sinMedia">sin media</td></tr>
+<tr class="vacia"><td>043</td><td>PM10</td><td data-t="sinMedia">sin media</td></tr>
 <tr class=""><td>043</td><td>O3</td><td>35.22 µg/m³</td></tr>
-<tr class="vacia"><td>043</td><td>Black Carbon</td><td>sin media</td></tr>
-<tr class="vacia"><td>043</td><td>CO</td><td>sin media</td></tr>
-<tr class="vacia"><td>043</td><td>NO</td><td>sin media</td></tr>
-<tr class="vacia"><td>043</td><td>NO2</td><td>sin media</td></tr>
-<tr class="vacia"><td>043</td><td>PM2.5</td><td>sin media</td></tr>
-<tr class="vacia"><td>043</td><td>901</td><td>sin media</td></tr>
-<tr class="vacia"><td>043</td><td>Black Carbon de biomasa</td><td>sin media</td></tr>
+<tr class="vacia"><td>043</td><td>Black Carbon</td><td data-t="sinMedia">sin media</td></tr>
+<tr class="vacia"><td>043</td><td>CO</td><td data-t="sinMedia">sin media</td></tr>
+<tr class="vacia"><td>043</td><td>NO</td><td data-t="sinMedia">sin media</td></tr>
+<tr class="vacia"><td>043</td><td>NO2</td><td data-t="sinMedia">sin media</td></tr>
+<tr class="vacia"><td>043</td><td>PM2.5</td><td data-t="sinMedia">sin media</td></tr>
+<tr class="vacia"><td>043</td><td>901</td><td data-t="sinMedia">sin media</td></tr>
+<tr class="vacia"><td>043</td><td>Black Carbon (BB)</td><td data-t="sinMedia">sin media</td></tr>
 <tr class=""><td>044</td><td>SO2</td><td>1.96 µg/m³</td></tr>
 <tr class=""><td>044</td><td>NOx</td><td>67.29 µg/m³</td></tr>
 <tr class=""><td>044</td><td>O3</td><td>34.62 µg/m³</td></tr>
@@ -208,11 +212,11 @@
 <tr class=""><td>054</td><td>NO2</td><td>16.71 µg/m³</td></tr>
 <tr class=""><td>054</td><td>PM2.5</td><td>2.54 µg/m³</td></tr>
 <tr class=""><td>054</td><td>901</td><td>0.0 µg/m³</td></tr>
-<tr class=""><td>054</td><td>Black Carbon de biomasa</td><td>24.53 %</td></tr>
+<tr class=""><td>054</td><td>Black Carbon (BB)</td><td>24.53 %</td></tr>
 <tr class=""><td>057</td><td>SO2</td><td>1.08 µg/m³</td></tr>
 <tr class=""><td>057</td><td>PM10</td><td>6.08 µg/m³</td></tr>
 <tr class=""><td>057</td><td>SO2*</td><td>0.95 µg/m³</td></tr>
-<tr class="vacia"><td>057</td><td>NO*</td><td>sin media</td></tr>
+<tr class="vacia"><td>057</td><td>NO*</td><td data-t="sinMedia">sin media</td></tr>
 <tr class=""><td>057</td><td>NO2*</td><td>15.84 µg/m³</td></tr>
 <tr class=""><td>057</td><td>PM2.5*</td><td>2.44 µg/m³</td></tr>
 <tr class=""><td>057</td><td>11</td><td>1.88 µg/m³</td></tr>
@@ -243,7 +247,7 @@
 <details>
 <summary><time datetime="2026-12-22">22 de diciembre de 2026</time></summary>
 <table>
-<tr><th>Estación</th><th>Contaminante</th><th>Media</th></tr>
+<tr><th data-t="estacion">Estación</th><th data-t="contaminante">Contaminante</th><th data-t="media">Media</th></tr>
 <tr class=""><td>004</td><td>PM10</td><td>16.88 µg/m³</td></tr>
 <tr class=""><td>004</td><td>NOx</td><td>26.67 µg/m³</td></tr>
 <tr class=""><td>004</td><td>NO</td><td>3.58 µg/m³</td></tr>
@@ -260,7 +264,7 @@
 <tr class=""><td>043</td><td>NO2</td><td>23.62 µg/m³</td></tr>
 <tr class=""><td>043</td><td>PM2.5</td><td>3.21 µg/m³</td></tr>
 <tr class=""><td>043</td><td>901</td><td>0.0 µg/m³</td></tr>
-<tr class=""><td>043</td><td>Black Carbon de biomasa</td><td>19.88 %</td></tr>
+<tr class=""><td>043</td><td>Black Carbon (BB)</td><td>19.88 %</td></tr>
 <tr class=""><td>044</td><td>SO2</td><td>1.71 µg/m³</td></tr>
 <tr class=""><td>044</td><td>NOx</td><td>29.33 µg/m³</td></tr>
 <tr class=""><td>044</td><td>O3</td><td>50.54 µg/m³</td></tr>
@@ -281,11 +285,11 @@
 <tr class=""><td>054</td><td>NO2</td><td>14.08 µg/m³</td></tr>
 <tr class=""><td>054</td><td>PM2.5</td><td>1.75 µg/m³</td></tr>
 <tr class=""><td>054</td><td>901</td><td>0.0 µg/m³</td></tr>
-<tr class=""><td>054</td><td>Black Carbon de biomasa</td><td>19.93 %</td></tr>
+<tr class=""><td>054</td><td>Black Carbon (BB)</td><td>19.93 %</td></tr>
 <tr class=""><td>057</td><td>SO2</td><td>1.08 µg/m³</td></tr>
 <tr class=""><td>057</td><td>PM10</td><td>4.29 µg/m³</td></tr>
 <tr class=""><td>057</td><td>SO2*</td><td>0.86 µg/m³</td></tr>
-<tr class="vacia"><td>057</td><td>NO*</td><td>sin media</td></tr>
+<tr class="vacia"><td>057</td><td>NO*</td><td data-t="sinMedia">sin media</td></tr>
 <tr class=""><td>057</td><td>NO2*</td><td>9.37 µg/m³</td></tr>
 <tr class=""><td>057</td><td>PM2.5*</td><td>1.92 µg/m³</td></tr>
 <tr class=""><td>057</td><td>11</td><td>1.46 µg/m³</td></tr>
@@ -298,7 +302,7 @@
 <tr class=""><td>057</td><td>NO</td><td>1.23 µg/m³</td></tr>
 <tr class=""><td>057</td><td>NO2</td><td>9.41 µg/m³</td></tr>
 <tr class=""><td>057</td><td>PM2.5</td><td>1.92 µg/m³</td></tr>
-<tr class="vacia"><td>058</td><td>PM10</td><td>sin media</td></tr>
+<tr class="vacia"><td>058</td><td>PM10</td><td data-t="sinMedia">sin media</td></tr>
 <tr class=""><td>058</td><td>NOx</td><td>7.0 µg/m³</td></tr>
 <tr class=""><td>058</td><td>O3</td><td>66.29 µg/m³</td></tr>
 <tr class=""><td>058</td><td>NO</td><td>1.25 µg/m³</td></tr>
@@ -316,7 +320,7 @@
 <details>
 <summary><time datetime="2026-12-21">21 de diciembre de 2026</time></summary>
 <table>
-<tr><th>Estación</th><th>Contaminante</th><th>Media</th></tr>
+<tr><th data-t="estacion">Estación</th><th data-t="contaminante">Contaminante</th><th data-t="media">Media</th></tr>
 <tr class=""><td>004</td><td>PM10</td><td>15.21 µg/m³</td></tr>
 <tr class=""><td>004</td><td>NOx</td><td>19.54 µg/m³</td></tr>
 <tr class=""><td>004</td><td>NO</td><td>3.12 µg/m³</td></tr>
@@ -333,7 +337,7 @@
 <tr class=""><td>043</td><td>NO2</td><td>16.92 µg/m³</td></tr>
 <tr class=""><td>043</td><td>PM2.5</td><td>2.92 µg/m³</td></tr>
 <tr class=""><td>043</td><td>901</td><td>0.0 µg/m³</td></tr>
-<tr class=""><td>043</td><td>Black Carbon de biomasa</td><td>25.42 %</td></tr>
+<tr class=""><td>043</td><td>Black Carbon (BB)</td><td>25.42 %</td></tr>
 <tr class=""><td>044</td><td>SO2</td><td>1.29 µg/m³</td></tr>
 <tr class=""><td>044</td><td>NOx</td><td>23.25 µg/m³</td></tr>
 <tr class=""><td>044</td><td>O3</td><td>52.0 µg/m³</td></tr>
@@ -354,11 +358,11 @@
 <tr class=""><td>054</td><td>NO2</td><td>8.54 µg/m³</td></tr>
 <tr class=""><td>054</td><td>PM2.5</td><td>1.79 µg/m³</td></tr>
 <tr class=""><td>054</td><td>901</td><td>0.0 µg/m³</td></tr>
-<tr class=""><td>054</td><td>Black Carbon de biomasa</td><td>21.92 %</td></tr>
+<tr class=""><td>054</td><td>Black Carbon (BB)</td><td>21.92 %</td></tr>
 <tr class=""><td>057</td><td>SO2</td><td>1.04 µg/m³</td></tr>
 <tr class=""><td>057</td><td>PM10</td><td>4.75 µg/m³</td></tr>
 <tr class=""><td>057</td><td>SO2*</td><td>0.87 µg/m³</td></tr>
-<tr class="vacia"><td>057</td><td>NO*</td><td>sin media</td></tr>
+<tr class="vacia"><td>057</td><td>NO*</td><td data-t="sinMedia">sin media</td></tr>
 <tr class=""><td>057</td><td>NO2*</td><td>6.45 µg/m³</td></tr>
 <tr class=""><td>057</td><td>PM2.5*</td><td>1.94 µg/m³</td></tr>
 <tr class=""><td>057</td><td>11</td><td>1.33 µg/m³</td></tr>
@@ -388,7 +392,7 @@
 </section>
 </main>
 <footer>
-<p>Datos de <a href="https://opendata-ajuntament.barcelona.cat/data/dataset/qualitat-aire-detall-bcn">Open Data BCN</a> (Ajuntament de Barcelona), licencia CC BY 4.0.</p>
+<p><span data-t="datosDe">Datos de</span> <a href="https://opendata-ajuntament.barcelona.cat/data/dataset/qualitat-aire-detall-bcn">Open Data BCN</a> (Ajuntament de Barcelona), <span data-t="licencia">licencia</span> CC BY 4.0.</p>
 <p><a href="https://annacosta-data.vercel.app">@costanna</a></p>
 </footer>
 </body>
