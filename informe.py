@@ -26,6 +26,10 @@ NOMBRES = {
     "999": "Black Carbon de biomasa",
 }
 UNIDADES = {"6": "mg/m³", "106": "mg/m³", "999": "%"}
+MESES = [
+    "enero", "febrero", "marzo", "abril", "mayo", "junio",
+    "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre",
+]
 MINIMO_HORAS = 18
 CODIGO_NO2 = "8"
 LIMITE_NO2 = 200
@@ -79,11 +83,35 @@ def buscar_avisos(medidas):
     return avisos
 
 
-def crear_fila_html(celdas):
-    fila = "<tr>"
+def crear_fila_html(celdas, clase=""):
+    fila = '<tr class="' + clase + '">'
     for celda in celdas:
         fila = fila + "<td>" + html.escape(str(celda)) + "</td>"
     return fila + "</tr>\n"
+
+
+def escribir_fecha(fecha):
+    anyo, mes, dia = fecha.split("-")
+    return str(int(dia)) + " de " + MESES[int(mes) - 1] + " de " + anyo
+
+
+def crear_tabla_del_dia(medias, fecha_mostrada):
+    filas = ""
+    hay_medias = False
+    for dia, media in medias.items():
+        estacion, contaminante, fecha = dia
+        if fecha != fecha_mostrada:
+            continue
+        nombre = NOMBRES.get(contaminante, contaminante)
+        if media is None:
+            filas = filas + crear_fila_html([estacion, nombre, "sin media"], "vacia")
+        else:
+            hay_medias = True
+            texto_media = str(round(media, 2)) + " " + UNIDADES.get(contaminante, "µg/m³")
+            filas = filas + crear_fila_html([estacion, nombre, texto_media])
+
+    tabla = "<table>\n<tr><th>Estación</th><th>Contaminante</th><th>Media</th></tr>\n"
+    return tabla + filas + "</table>\n", hay_medias
 
 
 def crear_pagina(medias, avisos):
@@ -94,21 +122,22 @@ def crear_pagina(medias, avisos):
     fechas.sort(reverse=True)
     ultimas_fechas = fechas[:DIAS_EN_LA_PAGINA]
 
-    filas_medias = ""
-    for fecha_mostrada in ultimas_fechas:
-        for dia, media in medias.items():
-            estacion, contaminante, fecha = dia
-            if fecha != fecha_mostrada:
-                continue
-            texto_media = "sin media"
-            if media is not None:
-                texto_media = str(round(media, 2)) + " " + UNIDADES.get(contaminante, "µg/m³")
-            nombre = NOMBRES.get(contaminante, contaminante)
-            filas_medias = filas_medias + crear_fila_html([fecha, estacion, nombre, texto_media])
+    # Solo se abre el día más reciente que tenga datos, porque el de hoy suele estar incompleto
+    bloques = ""
+    ya_hay_uno_abierto = False
+    for fecha in ultimas_fechas:
+        tabla, hay_medias = crear_tabla_del_dia(medias, fecha)
+        abierto = ""
+        if hay_medias and not ya_hay_uno_abierto:
+            abierto = " open"
+            ya_hay_uno_abierto = True
+        bloques = bloques + "<details" + abierto + ">\n"
+        bloques = bloques + '<summary><time datetime="' + fecha + '">' + escribir_fecha(fecha) + "</time></summary>\n"
+        bloques = bloques + tabla + "</details>\n"
 
-    texto_avisos = "<p>No hay ningún aviso.</p>\n"
+    texto_avisos = '<p class="sin-avisos">No hay ningún aviso.</p>\n'
     if len(avisos) > 0:
-        texto_avisos = "<table>\n<tr><th>Fecha</th><th>Estación</th><th>Hora</th><th>NO2 (µg/m³)</th></tr>\n"
+        texto_avisos = '<table class="avisos">\n<tr><th>Fecha</th><th>Estación</th><th>Hora</th><th>NO2 (µg/m³)</th></tr>\n'
         for estacion, contaminante, fecha, hora, valor in avisos:
             texto_avisos = texto_avisos + crear_fila_html([fecha, estacion, hora, valor])
         texto_avisos = texto_avisos + "</table>\n"
@@ -119,22 +148,30 @@ def crear_pagina(medias, avisos):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aire limpio: calidad del aire en Barcelona</title>
-<style>
-body { font-family: sans-serif; max-width: 45rem; margin: 2rem auto; padding: 0 1rem; }
-table { border-collapse: collapse; width: 100%; }
-th, td { border-bottom: 1px solid #ccc; padding: 0.3rem; text-align: left; }
-</style>
+<link rel="stylesheet" href="estilo.css">
+<script src="paginas.js" defer></script>
 </head>
 <body>
-<h1>Calidad del aire en Barcelona</h1>
-<p>Datos de Open Data BCN (Ajuntament de Barcelona), licencia CC BY 4.0.</p>
-<h2>Avisos de NO2 (más de 200 µg/m³ en una hora)</h2>
+<header>
+<p class="ciudad">Barcelona · estaciones de medición</p>
+<h1>Aire limpio</h1>
+<p>Lo que han medido las estaciones de la ciudad, hora a hora.</p>
+</header>
+<main>
+<h2>Avisos de NO2</h2>
+<p>Salta un aviso cuando una hora pasa de 200 µg/m³.</p>
 """
     pagina = pagina + texto_avisos
-    pagina = pagina + "<h2>Medias diarias de los últimos " + str(DIAS_EN_LA_PAGINA) + " días</h2>\n"
-    pagina = pagina + "<table>\n<tr><th>Fecha</th><th>Estación</th><th>Contaminante</th><th>Media</th></tr>\n"
-    pagina = pagina + filas_medias
-    pagina = pagina + "</table>\n</body>\n</html>\n"
+    pagina = pagina + "<h2>Medias diarias</h2>\n"
+    pagina = pagina + "<p>Últimos " + str(DIAS_EN_LA_PAGINA) + " días. Hacen falta al menos 18 horas válidas para calcular una media.</p>\n"
+    pagina = pagina + bloques
+    pagina = pagina + """</main>
+<footer>
+<p>Datos de <a href="https://opendata-ajuntament.barcelona.cat/data/dataset/qualitat-aire-detall-bcn">Open Data BCN</a> (Ajuntament de Barcelona), licencia CC BY 4.0.</p>
+</footer>
+</body>
+</html>
+"""
     return pagina
 
 
