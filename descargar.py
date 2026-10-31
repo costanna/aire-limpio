@@ -10,9 +10,7 @@ try:
     load_dotenv()
     url = os.getenv("CSV_URL")
 
-    # El portal rechaza con 403 la identificación que manda Python por defecto
-    peticion = urllib.request.Request(url, headers={"User-Agent": "aire-limpio/1.0"})
-    respuesta = urllib.request.urlopen(peticion, timeout=60)
+    respuesta = urllib.request.urlopen(url, timeout=60)
     contenido = respuesta.read()
     respuesta.close()
 

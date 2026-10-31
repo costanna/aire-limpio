@@ -28,7 +28,7 @@ python informe.py
 
 El CSV del portal solo trae los últimos días. El histórico se va acumulando en la base de datos cada vez que se descarga y se guarda.
 
-Un workflow de GitHub Actions descarga y guarda los datos una vez al día, y sube `datos/aire.db` al repositorio si ha cambiado.
+La descarga diaria se hace desde un ordenador propio, con una tarea programada que ejecuta `descargar.py` y `guardar.py`. No se usa GitHub Actions porque el portal responde `403 Forbidden` a sus servidores.
 
 ## Tests
 
