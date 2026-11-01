@@ -21,6 +21,18 @@ NOMBRES = {
     "114": "O3*",
     "999": "Black Carbon (BB)",
 }
+# Del conjunto "qualitat-aire-estacions-bcn" de Open Data BCN
+NOMBRES_ESTACIONES = {
+    "004": "Poblenou",
+    "042": "Sants",
+    "043": "Eixample",
+    "044": "Gràcia",
+    "050": "Ciutadella",
+    "054": "Vall Hebron",
+    "057": "Palau Reial",
+    "058": "Observatori Fabra",
+    "060": "Navas",
+}
 UNIDADES = {"6": "mg/m³", "106": "mg/m³", "999": "%"}
 # Límites diarios de la Directiva (UE) 2024/2881, obligatorios en 2030
 LIMITES_DIARIOS = {"8": 50, "10": 45, "9": 25, "1": 50, "6": 4}

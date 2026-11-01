@@ -2,7 +2,7 @@ import html
 import os
 
 from calculos import calcular_medias_de_ciudad
-from constantes import DIAS_EN_LA_PAGINA, LIMITES_DIARIOS, MESES, NOMBRES, UNIDADES
+from constantes import DIAS_EN_LA_PAGINA, LIMITES_DIARIOS, MESES, NOMBRES, NOMBRES_ESTACIONES, UNIDADES
 
 
 def crear_fila_html(celdas, clase=""):
@@ -30,13 +30,14 @@ def crear_tabla_del_dia(medias, fecha_mostrada):
         if fecha != fecha_mostrada:
             continue
         nombre = NOMBRES.get(contaminante, contaminante)
+        nombre_estacion = NOMBRES_ESTACIONES.get(estacion, estacion)
         if media is None:
-            fila = crear_fila_html([estacion, nombre], "vacia")
+            fila = crear_fila_html([nombre_estacion, nombre], "vacia")
             filas = filas + fila.replace("</tr>", '<td data-t="sinMedia">sin media</td></tr>')
         else:
             hay_medias = True
             texto_media = str(round(media, 2)) + " " + UNIDADES.get(contaminante, "µg/m³")
-            filas = filas + crear_fila_html([estacion, nombre, texto_media])
+            filas = filas + crear_fila_html([nombre_estacion, nombre, texto_media])
 
     tabla = '<table>\n<tr><th data-t="estacion">Estación</th><th data-t="contaminante">Contaminante</th><th data-t="media">Media</th></tr>\n'
     return tabla + filas + "</table>\n", hay_medias
@@ -122,7 +123,7 @@ def crear_pagina(medias, avisos):
     if len(avisos) > 0:
         texto_avisos = '<table class="avisos">\n<tr><th data-t="fecha">Fecha</th><th data-t="estacion">Estación</th><th data-t="hora">Hora</th><th>NO2 (µg/m³)</th></tr>\n'
         for estacion, contaminante, fecha, hora, valor in avisos:
-            texto_avisos = texto_avisos + crear_fila_html([fecha, estacion, hora, valor])
+            texto_avisos = texto_avisos + crear_fila_html([fecha, NOMBRES_ESTACIONES.get(estacion, estacion), hora, valor])
         texto_avisos = texto_avisos + "</table>\n"
 
     pagina = """<!DOCTYPE html>

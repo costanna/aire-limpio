@@ -57,3 +57,9 @@ def test_sin_limite_diario_no_hay_termometro():
     pagina = crear_termometros({("4", "7", "2026-01-05"): 80.0})
 
     assert "<li" not in pagina
+
+
+def test_la_estacion_sale_con_su_nombre():
+    pagina = crear_pagina({("004", "8", "2026-01-05"): 9.5}, [])
+
+    assert "<td>Poblenou</td>" in pagina
