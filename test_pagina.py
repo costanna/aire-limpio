@@ -7,9 +7,9 @@ def test_la_pagina_muestra_medias_y_avisos():
 
     pagina = crear_pagina(medias, avisos)
 
-    assert "9.5 µg/m³" in pagina
+    assert '<data value="9.5">9,5</data> µg/m³' in pagina
     assert "sin media" in pagina
-    assert "201.0" in pagina
+    assert '<data value="201.0">201,0</data>' in pagina
     assert "<b>" not in pagina
 
 
@@ -34,8 +34,8 @@ def test_el_resumen_muestra_el_ultimo_dia_y_el_mas_alto():
 
     tabla = crear_tabla_resumen(medias)
 
-    assert '10.0 µg/m³ (<time datetime="2026-01-06">6 de enero de 2026</time>)' in tabla
-    assert '30.0 µg/m³ (<time datetime="2026-01-05">5 de enero de 2026</time>)' in tabla
+    assert '<data value="10.0">10,0</data> µg/m³ (<time datetime="2026-01-06">6 de enero de 2026</time>)' in tabla
+    assert '<data value="30.0">30,0</data> µg/m³ (<time datetime="2026-01-05">5 de enero de 2026</time>)' in tabla
 
 
 def test_el_color_del_termometro_depende_del_limite():

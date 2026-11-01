@@ -28,6 +28,15 @@ python informe.py
 
 `descargar.py` baja el CSV, `guardar.py` lo valida y lo guarda en `datos/aire.db`, e `informe.py` imprime las medias y los avisos y crea la página `public/index.html`, que Vercel publica cuando se sube al repositorio.
 
+La página muestra un termómetro por contaminante frente al límite diario de la Unión Europea, un resumen de la ciudad y las medias diarias por estación. Está en castellano, catalán e inglés y tiene modo oscuro.
+
+## Código
+
+- `descargar.py`, `validar.py` y `guardar.py`: traen, comprueban y guardan las medidas.
+- `calculos.py`: medias y avisos.
+- `pagina.py`: el HTML.
+- `constantes.py`: nombres, unidades y límites.
+
 El CSV del portal solo trae los últimos días. El histórico se va acumulando en la base de datos cada vez que se descarga y se guarda.
 
 La descarga diaria se hace desde un ordenador propio, con una tarea programada que ejecuta `descargar.py`, `guardar.py` e `informe.py`. No se usa GitHub Actions porque el portal responde `403 Forbidden` a sus servidores.

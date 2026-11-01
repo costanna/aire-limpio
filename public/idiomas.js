@@ -94,7 +94,7 @@ const textos = {
   },
 };
 
-const formatosDeFecha = { es: "es-ES", ca: "ca-ES", en: "en-GB" };
+const formatos = { es: "es-ES", ca: "ca-ES", en: "en-GB" };
 
 const cambiarIdioma = (idioma) => {
   document.documentElement.lang = idioma;
@@ -108,12 +108,17 @@ const cambiarIdioma = (idioma) => {
   const fechas = document.querySelectorAll("time");
   for (const elemento of fechas) {
     const fecha = new Date(elemento.getAttribute("datetime"));
-    elemento.textContent = fecha.toLocaleDateString(formatosDeFecha[idioma], {
+    elemento.textContent = fecha.toLocaleDateString(formatos[idioma], {
       day: "numeric",
       month: "long",
       year: "numeric",
       timeZone: "UTC",
     });
+  }
+
+  const numeros = document.querySelectorAll("data");
+  for (const elemento of numeros) {
+    elemento.textContent = Number(elemento.value).toLocaleString(formatos[idioma]);
   }
 
   const botones = document.querySelectorAll("[data-idioma]");

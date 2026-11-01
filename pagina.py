@@ -22,6 +22,12 @@ def marcar_fecha(fecha):
     return '<time datetime="' + fecha + '">' + escribir_fecha(fecha) + "</time>"
 
 
+# Igual que con las fechas, el navegador reescribe el número según el idioma
+def marcar_numero(valor, decimales):
+    numero = str(round(valor, decimales))
+    return '<data value="' + numero + '">' + numero.replace(".", ",") + "</data>"
+
+
 def crear_tabla_del_dia(medias, fecha_mostrada):
     filas = ""
     hay_medias = False
@@ -36,8 +42,9 @@ def crear_tabla_del_dia(medias, fecha_mostrada):
             filas = filas + fila.replace("</tr>", '<td data-t="sinMedia">sin media</td></tr>')
         else:
             hay_medias = True
-            texto_media = str(round(media, 2)) + " " + UNIDADES.get(contaminante, "µg/m³")
-            filas = filas + crear_fila_html([nombre_estacion, nombre, texto_media])
+            texto_media = marcar_numero(media, 2) + " " + UNIDADES.get(contaminante, "µg/m³")
+            filas = filas + "<tr><td>" + html.escape(nombre_estacion) + "</td>"
+            filas = filas + "<td>" + nombre + "</td><td>" + texto_media + "</td></tr>\n"
 
     tabla = '<table>\n<tr><th data-t="estacion">Estación</th><th data-t="contaminante">Contaminante</th><th data-t="media">Media</th></tr>\n'
     return tabla + filas + "</table>\n", hay_medias
@@ -51,8 +58,8 @@ def crear_tabla_resumen(medias):
         ultima_fecha = max(medias_por_fecha)
         fecha_maxima = max(medias_por_fecha, key=medias_por_fecha.get)
         unidad = UNIDADES.get(contaminante, "µg/m³")
-        ultima = str(round(medias_por_fecha[ultima_fecha], 2)) + " " + unidad
-        maxima = str(round(medias_por_fecha[fecha_maxima], 2)) + " " + unidad
+        ultima = marcar_numero(medias_por_fecha[ultima_fecha], 2) + " " + unidad
+        maxima = marcar_numero(medias_por_fecha[fecha_maxima], 2) + " " + unidad
         nombre = NOMBRES.get(contaminante, contaminante)
         tabla = tabla + "<tr><td>" + nombre + "</td>"
         tabla = tabla + "<td>" + ultima + " (" + marcar_fecha(ultima_fecha) + ")</td>"
@@ -80,7 +87,7 @@ def crear_termometro(contaminante, valor, fecha):
     termometro = termometro + "<h3>" + nombre + "</h3>\n"
     termometro = termometro + '<div class="tubo" aria-hidden="true"><div class="nivel" style="height: ' + str(altura) + '%"></div></div>\n'
     termometro = termometro + '<div class="bulbo" aria-hidden="true"></div>\n'
-    termometro = termometro + '<p class="cifra">' + str(round(valor, 1)) + " <span>" + unidad + "</span></p>\n"
+    termometro = termometro + '<p class="cifra">' + marcar_numero(valor, 1) + " <span>" + unidad + "</span></p>\n"
     termometro = termometro + '<p class="detalle"><span data-t="limite">Límite</span> ' + str(limite) + " · " + marcar_fecha(fecha) + "</p>\n"
     return termometro + "</li>\n"
 
@@ -123,7 +130,10 @@ def crear_pagina(medias, avisos):
     if len(avisos) > 0:
         texto_avisos = '<table class="avisos">\n<tr><th data-t="fecha">Fecha</th><th data-t="estacion">Estación</th><th data-t="hora">Hora</th><th>NO2 (µg/m³)</th></tr>\n'
         for estacion, contaminante, fecha, hora, valor in avisos:
-            texto_avisos = texto_avisos + crear_fila_html([fecha, NOMBRES_ESTACIONES.get(estacion, estacion), hora, valor])
+            nombre_estacion = NOMBRES_ESTACIONES.get(estacion, estacion)
+            texto_avisos = texto_avisos + "<tr><td>" + marcar_fecha(fecha) + "</td>"
+            texto_avisos = texto_avisos + "<td>" + html.escape(nombre_estacion) + "</td>"
+            texto_avisos = texto_avisos + "<td>" + str(hora) + "</td><td>" + marcar_numero(valor, 1) + "</td></tr>\n"
         texto_avisos = texto_avisos + "</table>\n"
 
     pagina = """<!DOCTYPE html>
