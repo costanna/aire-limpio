@@ -1,6 +1,6 @@
 import sqlite3
 
-from informe import buscar_avisos, calcular_medias, calcular_medias_de_ciudad, crear_pagina, crear_tabla_resumen, crear_termometros, leer_medidas
+from calculos import buscar_avisos, calcular_medias, calcular_medias_de_ciudad, leer_medidas
 
 
 def crear_medidas(numero_de_horas):
@@ -95,31 +95,6 @@ def test_los_codigos_internos_no_salen(tmp_path):
     assert contaminantes == ["8", "999"]
 
 
-def test_la_pagina_muestra_medias_y_avisos():
-    medias = {("43", "8", "2026-01-05"): 9.5, ("<b>", "8", "2026-01-05"): None}
-    avisos = [("43", "8", "2026-01-05", 3, 201.0)]
-
-    pagina = crear_pagina(medias, avisos)
-
-    assert "9.5 µg/m³" in pagina
-    assert "sin media" in pagina
-    assert "201.0" in pagina
-    assert "<b>" not in pagina
-
-
-def test_la_pagina_solo_muestra_los_ultimos_7_dias():
-    medias = {}
-    for dia in range(1, 9):
-        medias[("43", "8", "2026-01-0" + str(dia))] = 10.0
-
-    pagina = crear_pagina(medias, [])
-
-    assert "2026-01-08" in pagina
-    assert "2026-01-02" in pagina
-    assert '<summary><time datetime="2026-01-01"' not in pagina
-    assert "No hay ningún aviso" in pagina
-
-
 def test_la_media_de_ciudad_junta_las_estaciones_con_dato():
     medias = {
         ("4", "8", "2026-01-05"): 10.0,
@@ -131,36 +106,3 @@ def test_la_media_de_ciudad_junta_las_estaciones_con_dato():
     medias_de_ciudad = calcular_medias_de_ciudad(medias)
 
     assert medias_de_ciudad == {"8": {"2026-01-05": 15.0}, "10": {"2026-01-05": 50.0}}
-
-
-def test_el_resumen_muestra_el_ultimo_dia_y_el_mas_alto():
-    medias = {
-        ("4", "8", "2026-01-05"): 30.0,
-        ("4", "8", "2026-01-06"): 10.0,
-    }
-
-    tabla = crear_tabla_resumen(medias)
-
-    assert '10.0 µg/m³ (<time datetime="2026-01-06">6 de enero de 2026</time>)' in tabla
-    assert '30.0 µg/m³ (<time datetime="2026-01-05">5 de enero de 2026</time>)' in tabla
-
-
-def test_el_color_del_termometro_depende_del_limite():
-    casos = [(25.0, "verde"), (26.0, "ambar"), (50.0, "ambar"), (51.0, "rojo")]
-
-    for valor, color in casos:
-        pagina = crear_termometros({("4", "8", "2026-01-05"): valor})
-
-        assert "termometro " + color in pagina
-
-
-def test_el_termometro_no_pasa_del_100_por_cien():
-    pagina = crear_termometros({("4", "8", "2026-01-05"): 80.0})
-
-    assert "height: 100%" in pagina
-
-
-def test_sin_limite_diario_no_hay_termometro():
-    pagina = crear_termometros({("4", "7", "2026-01-05"): 80.0})
-
-    assert "<li" not in pagina
