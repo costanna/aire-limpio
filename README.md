@@ -38,7 +38,7 @@ python informe.py
 
 `descargar.py` baja el CSV, `guardar.py` lo valida y lo guarda en `datos/aire.db`, e `informe.py` imprime las medias y los avisos y crea la página `public/index.html`, que Vercel publica cuando se sube al repositorio.
 
-La página muestra un termómetro por contaminante frente al límite diario de la Unión Europea, un resumen de la ciudad y las medias diarias por estación. Está en castellano, catalán e inglés y tiene modo oscuro.
+La página muestra un termómetro por contaminante frente al límite diario de la Unión Europea, un resumen de la ciudad y las medias diarias por estación. Las medias diarias se pueden filtrar por estación. Está en castellano, catalán e inglés y tiene modo oscuro.
 
 ## Código
 
@@ -104,7 +104,7 @@ python informe.py
 
 `descargar.py` downloads the CSV, `guardar.py` validates it and stores it in `datos/aire.db`, and `informe.py` prints the averages and alerts and builds the page `public/index.html`, which Vercel publishes when it is pushed to the repository.
 
-The page shows a thermometer per pollutant against the European Union daily limit, a summary for the city and the daily averages per station. It is available in Spanish, Catalan and English and has a dark mode.
+The page shows a thermometer per pollutant against the European Union daily limit, a summary for the city and the daily averages per station. The daily averages can be filtered by station. It is available in Spanish, Catalan and English and has a dark mode.
 
 ## Code
 

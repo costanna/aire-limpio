@@ -80,3 +80,12 @@ def test_pm1_y_black_carbon_tienen_nombre_y_unidad():
 
     assert "<td>PM1</td>" in pagina
     assert '<data value="356.0">356,0</data> ng/m³' in pagina
+
+
+def test_el_filtro_tiene_cada_estacion_una_vez():
+    medias = {("004", "8", "2026-01-05"): 1.0, ("004", "10", "2026-01-05"): 1.0, ("042", "8", "2026-01-05"): 1.0}
+
+    pagina = crear_pagina(medias, [])
+
+    assert pagina.count("<option>Poblenou</option>") == 1
+    assert pagina.count("<option>Sants</option>") == 1

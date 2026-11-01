@@ -105,6 +105,21 @@ def crear_termometros(medias):
     return termometros + "</ul>\n"
 
 
+def crear_filtro(medias):
+    nombres = []
+    for estacion, contaminante, fecha in medias:
+        nombre = NOMBRES_ESTACIONES.get(estacion, estacion)
+        if nombre not in nombres:
+            nombres.append(nombre)
+    nombres.sort()
+
+    filtro = '<p><label for="filtro-estacion" data-t="estacion">Estación</label>\n'
+    filtro = filtro + '<select id="filtro-estacion">\n<option value="" data-t="todas">Todas</option>\n'
+    for nombre in nombres:
+        filtro = filtro + "<option>" + html.escape(nombre) + "</option>\n"
+    return filtro + "</select></p>\n"
+
+
 def crear_pagina(medias, avisos):
     fechas = []
     for estacion, contaminante, fecha in medias:
@@ -183,6 +198,7 @@ def crear_pagina(medias, avisos):
     pagina = pagina + crear_tabla_resumen(medias)
     pagina = pagina + '</section>\n<section>\n<h2 data-t="medias">Medias diarias</h2>\n'
     pagina = pagina + '<p data-t="textoMedias">Últimos ' + str(DIAS_EN_LA_PAGINA) + " días. Hacen falta al menos 18 horas válidas para calcular una media.</p>\n"
+    pagina = pagina + crear_filtro(medias)
     pagina = pagina + bloques
     pagina = pagina + """</section>
 </main>
