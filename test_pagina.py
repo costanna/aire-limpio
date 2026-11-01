@@ -63,3 +63,11 @@ def test_la_estacion_sale_con_su_nombre():
     pagina = crear_pagina({("004", "8", "2026-01-05"): 9.5}, [])
 
     assert "<td>Poblenou</td>" in pagina
+
+
+def test_la_pagina_dice_hasta_cuando_llegan_los_datos():
+    medias = {("004", "8", "2026-01-05"): 9.5, ("004", "8", "2026-01-07"): None}
+
+    pagina = crear_pagina(medias, [])
+
+    assert 'Datos hasta el</span> <time datetime="2026-01-07">' in pagina

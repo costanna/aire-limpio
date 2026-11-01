@@ -149,9 +149,10 @@ def crear_pagina(medias, avisos):
 <p class="ciudad" data-t="ciudad">Barcelona · estaciones de medición</p>
 <h1>Aire limpio</h1>
 <p data-t="lema">Lo que han medido las estaciones de la ciudad, hora a hora.</p>
-</header>
-<main>
 """
+    if len(fechas) > 0:
+        pagina = pagina + '<p class="ciudad"><span data-t="datosHasta">Datos hasta el</span> ' + marcar_fecha(fechas[0]) + "</p>\n"
+    pagina = pagina + "</header>\n<main>\n"
     pagina = pagina + '<section>\n<h2 data-t="ciudadHoy">La ciudad, último día con datos</h2>\n'
     pagina = pagina + crear_termometros(medias)
     pagina = pagina + '<p class="nota" data-t="notaTermometros">Cada termómetro se llena hasta el límite diario de la Unión Europea para 2030. Verde hasta la mitad, ámbar por encima y rojo si lo supera. Los colores son de esta página, no un índice oficial.</p>\n</section>\n'
