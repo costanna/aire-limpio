@@ -1,10 +1,20 @@
 # Aire limpio
 
+[English version](#aire-limpio-english)
+
 Demo: https://aire-limpio-tau.vercel.app
 
 Proyecto en Python con los datos abiertos de calidad del aire de Barcelona. Descarga las medidas por hora, descarta las que no valen, guarda las buenas en SQLite y saca las medias diarias y los avisos de NO2.
 
 Los datos reales vienen con huecos y errores. Las reglas para tratarlos están en [SPEC.md](SPEC.md).
+
+## Capturas
+
+![Modo claro](docs/capturas/claro.png)
+
+![Modo oscuro](docs/capturas/oscuro.png)
+
+<img src="docs/capturas/movil.png" alt="Vista en el móvil" width="300">
 
 ## Instalación
 
@@ -59,3 +69,62 @@ pytest
 - [x] CI en verde en `main`
 - [x] README claro, con enlace a la demo
 - [x] Dos o tres decisiones explicadas en [docs/adr](docs/adr)
+
+---
+
+# Aire limpio (English)
+
+[Versión en castellano](#aire-limpio)
+
+Demo: https://aire-limpio-tau.vercel.app
+
+A Python project that uses Barcelona's open air quality data. It downloads the hourly measurements, discards the invalid ones, stores the good ones in SQLite and produces daily averages and NO2 alerts.
+
+Real data comes with gaps and errors. The rules to deal with them are in [SPEC.md](SPEC.md#clean-air-spec). The screenshots are above, under [Capturas](#capturas).
+
+## Installation
+
+On Windows:
+
+```
+python -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements.txt
+```
+
+## Usage
+
+In this order:
+
+```
+python descargar.py
+python guardar.py
+python informe.py
+```
+
+`descargar.py` downloads the CSV, `guardar.py` validates it and stores it in `datos/aire.db`, and `informe.py` prints the averages and alerts and builds the page `public/index.html`, which Vercel publishes when it is pushed to the repository.
+
+The page shows a thermometer per pollutant against the European Union daily limit, a summary for the city and the daily averages per station. It is available in Spanish, Catalan and English and has a dark mode.
+
+## Code
+
+- `descargar.py`, `validar.py` and `guardar.py`: fetch, check and store the measurements.
+- `calculos.py`: averages and alerts.
+- `pagina.py`: the HTML.
+- `constantes.py`: names, units and limits.
+
+The portal's CSV only holds the last few days. The history builds up in the database every time the data is downloaded and stored.
+
+The daily download runs on my own computer, with a scheduled task that runs `descargar.py`, `guardar.py` and `informe.py`. GitHub Actions is not used because the portal answers `403 Forbidden` to its servers.
+
+## Tests
+
+```
+pytest
+```
+
+## Data
+
+[Qualitat de l'aire](https://opendata-ajuntament.barcelona.cat/data/dataset/qualitat-aire-detall-bcn), Open Data BCN (Ajuntament de Barcelona), CC BY 4.0 licence.
+
+The design decisions are explained in [docs/adr](docs/adr) (in Spanish).
