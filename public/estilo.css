@@ -284,3 +284,27 @@ button[aria-pressed="true"] {
   background: #a9c3cb;
   color: #14323c;
 }
+
+#boton-tema {
+  display: flex;
+  align-items: center;
+}
+
+#boton-tema svg {
+  width: 1.2rem;
+  height: 1.2rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+/* El icono enseña a qué tema se cambia al pulsar */
+.icono-sol,
+:root[data-tema="oscuro"] .icono-luna {
+  display: none;
+}
+
+:root[data-tema="oscuro"] .icono-sol {
+  display: block;
+}

@@ -105,6 +105,13 @@ const cambiarIdioma = (idioma) => {
     elemento.textContent = textos[idioma][elemento.dataset.t];
   }
 
+  const conEtiqueta = document.querySelectorAll("[data-t-etiqueta]");
+  for (const elemento of conEtiqueta) {
+    const etiqueta = textos[idioma][elemento.dataset.tEtiqueta];
+    elemento.setAttribute("aria-label", etiqueta);
+    elemento.setAttribute("title", etiqueta);
+  }
+
   const fechas = document.querySelectorAll("time");
   for (const elemento of fechas) {
     const fecha = new Date(elemento.getAttribute("datetime"));

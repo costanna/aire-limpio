@@ -142,6 +142,13 @@ def crear_pagina(medias, avisos):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aire limpio: calidad del aire en Barcelona</title>
+<meta name="description" content="Medidas de las estaciones de Barcelona, con medias diarias y avisos de NO2.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://aire-limpio-tau.vercel.app/">
+<meta property="og:title" content="Aire limpio: calidad del aire en Barcelona">
+<meta property="og:description" content="Medidas de las estaciones de Barcelona, con medias diarias y avisos de NO2.">
+<meta property="og:image" content="https://aire-limpio-tau.vercel.app/portada.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="estilo.css">
 <script src="tema.js"></script>
@@ -154,7 +161,10 @@ def crear_pagina(medias, avisos):
 <button type="button" data-idioma="es">ES</button>
 <button type="button" data-idioma="ca">CA</button>
 <button type="button" data-idioma="en">EN</button>
-<button type="button" id="boton-tema" data-t="tema">Modo oscuro</button>
+<button type="button" id="boton-tema" data-t-etiqueta="tema" aria-label="Modo oscuro" title="Modo oscuro">
+<svg class="icono-luna" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg>
+<svg class="icono-sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg>
+</button>
 </div>
 <p class="ciudad" data-t="ciudad">Barcelona · estaciones de medición</p>
 <h1>Aire limpio</h1>

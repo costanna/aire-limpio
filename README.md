@@ -49,7 +49,7 @@ La página muestra un termómetro por contaminante frente al límite diario de l
 
 El CSV del portal solo trae los últimos días. El histórico se va acumulando en la base de datos cada vez que se descarga y se guarda.
 
-La descarga diaria se hace desde un ordenador propio, con una tarea programada que ejecuta `descargar.py`, `guardar.py` e `informe.py`. No se usa GitHub Actions porque el portal responde `403 Forbidden` a sus servidores.
+La descarga diaria se hace desde un ordenador propio, con una tarea programada que ejecuta `descargar.py`, `guardar.py`, `informe.py` y `subir.py`. Este último sube los datos al repositorio y Vercel publica la página. No se usa GitHub Actions porque el portal responde `403 Forbidden` a sus servidores.
 
 ## Tests
 
@@ -61,14 +61,14 @@ pytest
 
 [Qualitat de l'aire](https://opendata-ajuntament.barcelona.cat/data/dataset/qualitat-aire-detall-bcn), Open Data BCN (Ajuntament de Barcelona), licencia CC BY 4.0.
 
-## Para darlo por terminado
+## Problemas que me encontré
 
-- [x] Desplegado con datos de demo y se puede probar en un minuto
-- [x] Reglas escritas en una spec dentro del repo
-- [x] Cada regla tiene al menos un test que falla si se rompe
-- [x] CI en verde en `main`
-- [x] README claro, con enlace a la demo
-- [x] Dos o tres decisiones explicadas en [docs/adr](docs/adr)
+- **El portal bloquea a GitHub Actions.** La descarga funcionaba en mi ordenador y daba `403 Forbidden` desde GitHub. En vez de saltarme el bloqueo, la programé en mi ordenador.
+- **Una unidad que no cuadra.** La tabla del portal dice que el Black Carbon va en µg/m³, pero sus valores no caben dentro de las PM2.5. Lo muestro en ng/m³ y lo explico en la [spec](SPEC.md).
+- **Códigos sin documentar.** El 11 lo identifiqué como PM1 con los datos de la Generalitat. El 901 solo trae ceros y lo dejo fuera.
+- **Datos con huecos.** Con menos de 18 horas válidas no calculo la media del día.
+
+Las decisiones de diseño están en [docs/adr](docs/adr).
 
 ---
 
@@ -115,7 +115,7 @@ The page shows a thermometer per pollutant against the European Union daily limi
 
 The portal's CSV only holds the last few days. The history builds up in the database every time the data is downloaded and stored.
 
-The daily download runs on my own computer, with a scheduled task that runs `descargar.py`, `guardar.py` and `informe.py`. GitHub Actions is not used because the portal answers `403 Forbidden` to its servers.
+The daily download runs on my own computer, with a scheduled task that runs `descargar.py`, `guardar.py`, `informe.py` and `subir.py`. The last one pushes the data to the repository and Vercel publishes the page. GitHub Actions is not used because the portal answers `403 Forbidden` to its servers.
 
 ## Tests
 
@@ -126,5 +126,12 @@ pytest
 ## Data
 
 [Qualitat de l'aire](https://opendata-ajuntament.barcelona.cat/data/dataset/qualitat-aire-detall-bcn), Open Data BCN (Ajuntament de Barcelona), CC BY 4.0 licence.
+
+## Problems I ran into
+
+- **The portal blocks GitHub Actions.** The download worked on my computer and returned `403 Forbidden` from GitHub. Instead of working around the block, I scheduled it on my computer.
+- **A unit that does not add up.** The portal's table says Black Carbon is in µg/m³, but its values cannot fit inside PM2.5. I show it in ng/m³ and explain why in the [spec](SPEC.md#clean-air-spec).
+- **Undocumented codes.** I identified code 11 as PM1 using the Generalitat data. Code 901 only holds zeros, so I leave it out.
+- **Data with gaps.** With fewer than 18 valid hours I do not calculate the daily average.
 
 The design decisions are explained in [docs/adr](docs/adr) (in Spanish).

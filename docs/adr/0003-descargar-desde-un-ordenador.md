@@ -11,5 +11,5 @@ Descargar con una tarea programada diaria en el ordenador y no intentar saltarse
 ## Consecuencias
 
 - El ordenador tiene que encenderse cada pocos días o quedarán huecos.
-- La base de datos del repositorio solo se actualiza cuando se sube a mano.
+- La misma tarea sube la base de datos y la página al repositorio una vez al día, y Vercel la publica.
 - GitHub Actions se usa solo para los tests.
