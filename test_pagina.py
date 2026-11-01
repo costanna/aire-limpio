@@ -71,3 +71,12 @@ def test_la_pagina_dice_hasta_cuando_llegan_los_datos():
     pagina = crear_pagina(medias, [])
 
     assert 'Datos hasta el</span> <time datetime="2026-01-07">' in pagina
+
+
+def test_pm1_y_black_carbon_tienen_nombre_y_unidad():
+    medias = {("043", "11", "2026-01-05"): 2.0, ("043", "22", "2026-01-05"): 356.0}
+
+    pagina = crear_pagina(medias, [])
+
+    assert "<td>PM1</td>" in pagina
+    assert '<data value="356.0">356,0</data> ng/m³' in pagina

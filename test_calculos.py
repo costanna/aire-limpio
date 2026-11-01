@@ -80,7 +80,7 @@ def test_los_codigos_internos_no_salen(tmp_path):
     conexion.execute(
         "CREATE TABLE medidas (estacion TEXT, contaminante TEXT, fecha TEXT, hora INTEGER, valor REAL)"
     )
-    for contaminante in ["8", "995", "996", "997", "998", "999"]:
+    for contaminante in ["8", "901", "995", "996", "997", "998", "999"]:
         conexion.execute(
             "INSERT INTO medidas VALUES ('43', ?, '2026-01-05', 1, 10.0)", (contaminante,)
         )
